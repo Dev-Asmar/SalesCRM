@@ -1,0 +1,163 @@
+@using Awc_Crm.DTOs
+@model LeadViewDto
+@{
+    ViewData["Title"] = "Technical Qualification Details";
+    Layout = "_Layout";
+}
+
+<div class="container-fluid py-4">
+    <!-- Header with Back Button -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="mb-1">
+                <i class="fas fa-microscope text-primary me-2"></i>Technical Qualification
+            </h2>
+            <p class="text-muted mb-0">Reviewing details for <strong>@Model.CompanyName</strong></p>
+        </div>
+        <a href="/Qualification" class="btn btn-outline-secondary">
+            <i class="fas fa-arrow-left me-2"></i>Back to List
+        </a>
+    </div>
+
+    <div class="row g-4">
+        <!-- Left Column: Lead Overview & BANT -->
+        <div class="col-lg-8">
+            <!-- OVERVIEW CARD -->
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-header bg-white py-3">
+                    <h5 class="card-title mb-0 text-primary fw-bold">
+                        <i class="fas fa-info-circle me-2"></i>Lead Overview
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="text-muted small text-uppercase fw-bold">Company Name</label>
+                            <p class="h5">@(Model.CompanyName ?? "N/A")</p>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="text-muted small text-uppercase fw-bold">Project Name</label>
+                            <p class="h5">@(Model.ProjectName ?? "N/A")</p>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="text-muted small text-uppercase fw-bold">Lead Source</label>
+                            <p class="fw-medium"><i class="fas fa-share-alt me-2 text-info"></i>@(Model.LeadSourceName ?? "N/A")</p>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="text-muted small text-uppercase fw-bold">Industry</label>
+                            <p class="fw-medium"><i class="fas fa-industry me-2 text-secondary"></i>@(Model.IndustryName ?? "N/A")</p>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="text-muted small text-uppercase fw-bold">Sales Stage</label>
+                            <p><span class="badge bg-primary">@(Model.OpportunityStatusName ?? "N/A")</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+         
+
+            <!-- DOCUMENT VIEW CARD -->
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white py-3">
+                    <h5 class="card-title mb-0 text-dark fw-bold">
+                        <i class="fas fa-file-pdf me-2"></i> SOW / BRD Document
+                    </h5>
+                </div>
+                <div class="card-body">
+                    @if (!string.IsNullOrEmpty(Model.SowbrdDocUrl))
+                    {
+                        <div class="d-flex align-items-center p-3 border rounded bg-light border-primary">
+                            <div class="me-3">
+                                <i class="fas fa-file-word fa-3x text-primary"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <h6 class="mb-1 fw-bold">Assessment Document</h6>
+                                <p class="text-muted small mb-0">Lead qualification evidence file</p>
+                            </div>
+                            <div>
+                                <a href="@Model.SowbrdDocUrl" class="btn btn-primary" target="_blank">
+                                    <i class="fas fa-download me-2"></i>Download File
+                                </a>
+                            </div>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="text-center py-4 text-muted">
+                            <i class="fas fa-file-excel fa-3x mb-3 opacity-25"></i>
+                            <p>No assessment document was uploaded for this lead.</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column: Deal Information -->
+        <div class="col-lg-4">
+            <!-- DEAL VALUE CARD -->
+            
+
+            <!-- PRODUCT INFO CARD -->
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-header bg-white py-3">
+                    <h6 class="card-title mb-0 fw-bold"><i class="fas fa-cubes me-2 text-warning"></i>Product Details</h6>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label class="text-muted small text-uppercase fw-bold d-block">Main Product</label>
+                        <span class="badge bg-primary-subtle text-primary border border-primary px-3 py-2 mt-1">
+                             @(Model.ProductTypeName ?? "N/A")
+                        </span>
+                    </div>
+                    <div class="mb-3">
+                        <label class="text-muted small text-uppercase fw-bold d-block">Sub Product</label>
+                        <span class="badge bg-info-subtle text-info border border-info px-3 py-2 mt-1">
+                            @(Model.SubProductName ?? "N/A")
+                        </span>
+                    </div>
+                    <hr />
+                  
+                    <div class="mb-0">
+                        <label class="text-muted small text-uppercase fw-bold">Expected Closure</label>
+                        <div class="fw-medium mt-1 text-danger">
+                            <i class="fas fa-calendar-day me-2"></i>@(Model.ExpectedClosureDate?.ToString("dd-MMM-yyyy") ?? "Not Set")
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ASSIGNED TEAM CARD -->
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white py-3">
+                    <h6 class="card-title mb-0 fw-bold"><i class="fas fa-user-tie me-2 text-info"></i>Lead Owner</h6>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="bg-light p-2 rounded-circle me-3">
+                            <i class="fas fa-user-shield text-info"></i>
+                        </div>
+                       
+                    </div>
+                    <div class="d-flex align-items-center">
+                        <div class="bg-light p-2 rounded-circle me-3">
+                            <i class="fas fa-user-edit text-success"></i>
+                        </div>
+                        <div>
+                            <small class="text-muted d-block">Created By</small>
+                            <span class="fw-bold">@(Model.CreatedByName ?? "System")</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .bg-primary-subtle { background-color: rgba(13, 110, 253, 0.1); }
+    .bg-info-subtle { background-color: rgba(13, 202, 240, 0.1); }
+    .italic { font-style: italic; }
+    .card { transition: transform 0.2s ease; }
+    .card-header { border-bottom: 1px solid rgba(0,0,0,0.05) !important; }
+</style>

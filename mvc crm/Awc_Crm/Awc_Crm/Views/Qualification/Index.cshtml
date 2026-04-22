@@ -1,0 +1,233 @@
+@using Awc_Crm.DTOs
+@model List<PendingQualificationDto>
+@{
+    ViewData["Title"] = "Lead Qualification";
+    Layout = "_Layout";
+}
+
+<div class="container-fluid">
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="mb-1">Lead Qualification</h2>
+            <p class="text-muted mb-0">Evaluate and score leads based on qualification criteria</p>
+        </div>
+        <div>
+            <button class="btn btn-primary me-2">
+                <i class="fas fa-filter me-2"></i>Advanced Filter
+            </button>
+        </div>
+    </div>
+
+    <!-- Qualification Stats -->
+    <div class="row g-3 mb-4">
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <h6 class="text-muted mb-1">Leads to Qualify</h6>
+                            <h3 class="mb-0">@(Model?.Count ?? 0)</h3>
+                        </div>
+                        <div class="bg-primary bg-opacity-10 p-2 rounded-circle">
+                            <i class="fas fa-users text-primary"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <h6 class="text-muted mb-1">Avg Qualification Score</h6>
+                            <h3 class="mb-0">68</h3>
+                        </div>
+                        <div class="bg-info bg-opacity-10 p-2 rounded-circle">
+                            <i class="fas fa-chart-line text-info"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <h6 class="text-muted mb-1">Qualification Rate</h6>
+                            <h3 class="mb-0">42%</h3>
+                        </div>
+                        <div class="bg-success bg-opacity-10 p-2 rounded-circle">
+                            <i class="fas fa-percentage text-success"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <h6 class="text-muted mb-1">Avg Time to Qualify</h6>
+                            <h3 class="mb-0">2.4 days</h3>
+                        </div>
+                        <div class="bg-warning bg-opacity-10 p-2 rounded-circle">
+                            <i class="fas fa-stopwatch text-warning"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leads to Qualify (Dynamic Table) -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <h5 class="card-title mb-4">Leads Pending Qualification</h5>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th>Account</th>
+                            <th>Project</th>
+                            <th>Lead Score (BANT)</th>
+                            <th>Sales Status</th>
+                            <th>Status</th> 
+                            @* <th>Comments</th> *@
+                            <th>Owner</th>
+                            <th class="text-center">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null && Model.Count > 0)
+                        {
+                            foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td class="fw-medium">@item.CompanyName</td>
+                                    <td>@item.ProjectName</td>
+                                    <td class="fw-medium">@(item.AvgBantScore?.ToString("N2") ?? "0.00")</td>
+                                    <td>@(string.IsNullOrWhiteSpace(item.SalesStatus) ? "N/A" : item.SalesStatus)</td>
+                                    <td>
+                                        @if (!string.IsNullOrWhiteSpace(item.TechStatus) && item.TechStatus.ToLower() == "pending")
+                                        {
+                                            <span class="badge bg-warning text-dark">@item.TechStatus</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary">@(string.IsNullOrWhiteSpace(item.TechStatus) ? "N/A" : item.TechStatus)</span>
+                                        }
+                                    </td>
+                                   @*  <td class="text-truncate" style="max-width: 240px;">@(string.IsNullOrWhiteSpace(item.Comments) ? "N/A" : item.Comments)</td> *@
+                                    <td>@(string.IsNullOrWhiteSpace(item.CreatedByUserName) ? "N/A" : item.CreatedByUserName)</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline-primary me-1"
+                                                onclick="location.href='/Qualification/ViewLead/@item.LeadId'">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-secondary"
+                                                onclick="openTechnicalDecisionModal(@item.LeadId, '@(item.CompanyName?.Replace("'", "\\'"))')">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="8" class="text-center text-muted py-4">No pending qualifications found</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="modal fade" id="technicalDecisionModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Technical Qualification Decision</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="technicalDecisionForm">
+                    <input type="hidden" id="decisionLeadId" />
+                    <div class="mb-3">
+                        <label class="form-label">Lead</label>
+                        <input type="text" id="decisionLeadName" class="form-control" readonly />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Comment</label>
+                        <textarea id="decisionComment" class="form-control" rows="3" placeholder="Add technical review comment..."></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-danger" onclick="submitTechnicalDecision('Rejected')">
+                    <i class="fas fa-times me-1"></i>Reject
+                </button>
+                <button type="button" class="btn btn-success" onclick="submitTechnicalDecision('Approved')">
+                    <i class="fas fa-check me-1"></i>Approve
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function openTechnicalDecisionModal(leadId, companyName) {
+            document.getElementById('decisionLeadId').value = leadId;
+            document.getElementById('decisionLeadName').value = companyName || '';
+            document.getElementById('decisionComment').value = '';
+            const modal = new bootstrap.Modal(document.getElementById('technicalDecisionModal'));
+            modal.show();
+        }
+
+        async function submitTechnicalDecision(decision) {
+            const leadId = parseInt(document.getElementById('decisionLeadId').value);
+            const comment = document.getElementById('decisionComment').value;
+
+            if (!leadId) {
+                alert('Invalid lead selected.');
+                return;
+            }
+
+            try {
+                const response = await fetch('/Qualification/UpdateTechnicalDecision', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        leadId: leadId,
+                        decision: decision,
+                        comment: comment,
+                        updatedBy: 2
+                    })
+                });
+
+                const result = await response.json();
+                if (result.success) {
+                    alert(result.message || 'Decision updated successfully.');
+                    location.reload();
+                    return;
+                }
+
+                alert(result.message || 'Failed to update decision.');
+            } catch {
+                alert('Unable to update technical decision.');
+            }
+        }
+    </script>
+}

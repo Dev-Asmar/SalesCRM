@@ -1,0 +1,809 @@
+@using Awc_Crm.DTOs
+@model List<LeadViewDto>
+@{
+    ViewData["Title"] = "Leads Management";
+    Layout = "_Layout";
+}
+
+@section Styles {
+  
+
+    <style>
+        /* Page Styles */
+        .form-label {
+            font-weight: 500;
+            color: #495057;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Stats Cards */
+        .stats-card {
+            border: none;
+            border-radius: 10px;
+            transition: transform 0.2s;
+        }
+
+            .stats-card:hover {
+                transform: translateY(-2px);
+            }
+
+        /* Lead Table */
+        .lead-avatar {
+            width: 40px;
+            height: 40px;
+            object-fit: cover;
+        }
+
+        /* Status Badges */
+        .badge {
+            font-weight: 500;
+            padding: 0.35em 0.65em;
+            font-size: 0.85em;
+        }
+
+        /* Modal Specific Styles */
+        .modal-body {
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+
+        /* Section Headers */
+        .section-header {
+            color: #667eea;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #f0f2ff;
+        }
+
+        /* Form Controls */
+        .form-label {
+            font-weight: 500;
+            font-size: 0.85rem;
+            color: #495057;
+            margin-bottom: 0.4rem;
+        }
+
+            .form-label.required::after {
+                content: " *";
+                color: #dc3545;
+            }
+
+        .form-control, .form-select {
+            border: 1px solid #dee2e6;
+            border-radius: 6px;
+            padding: 0.6rem 0.75rem;
+            font-size: 0.9rem;
+        }
+
+            .form-control:focus, .form-select:focus {
+                border-color: #667eea;
+                box-shadow: 0 0 0 0.25rem rgba(102, 126, 234, 0.15);
+            }
+
+        /* Status Selector */
+        .status-selector-grid {
+            margin-bottom: 1rem;
+        }
+
+        .btn-status-status {
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            background: white;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem;
+            height: 100%;
+        }
+
+            .btn-status-status:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+                border-color: #667eea;
+            }
+
+        .btn-check:checked + .btn-status-status {
+            border-width: 3px;
+            box-shadow: 0 0 0 0.25rem rgba(102, 126, 234, 0.2);
+        }
+
+        /* Status Colors */
+        #statusCold:checked + .btn-status-status {
+            border-color: #0dcaf0;
+            background: rgba(13, 202, 240, 0.05);
+        }
+
+        #statusWarm:checked + .btn-status-status {
+            border-color: #fd7e14;
+            background: rgba(253, 126, 20, 0.05);
+        }
+
+        #statusHot:checked + .btn-status-status {
+            border-color: #dc3545;
+            background: rgba(220, 53, 69, 0.05);
+        }
+
+        #statusWon:checked + .btn-status-status {
+            border-color: #198754;
+            background: rgba(25, 135, 84, 0.05);
+        }
+
+        #statusLost:checked + .btn-status-status {
+            border-color: #6c757d;
+            background: rgba(108, 117, 125, 0.05);
+        }
+
+        .status-icon {
+            margin-bottom: 0.5rem;
+            font-size: 1.5rem;
+        }
+
+        #statusCold:checked + .btn-status-status .status-icon {
+            color: #0dcaf0;
+        }
+
+        #statusWarm:checked + .btn-status-status .status-icon {
+            color: #fd7e14;
+        }
+
+        #statusHot:checked + .btn-status-status .status-icon {
+            color: #dc3545;
+        }
+
+        #statusWon:checked + .btn-status-status .status-icon {
+            color: #198754;
+        }
+
+        #statusLost:checked + .btn-status-status .status-icon {
+            color: #6c757d;
+        }
+
+        .status-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        /* Amount Display Card */
+        .bg-light {
+            background-color: #f8f9fa !important;
+            border-left: 1px solid #e9ecef;
+        }
+
+        /* Preview Section */
+        .preview-section {
+            background: white;
+            border-radius: 8px;
+            padding: 1rem;
+            border: 1px solid #e9ecef;
+            margin-top: 1.5rem;
+        }
+
+        .preview-content {
+            font-size: 0.85rem;
+        }
+
+       
+
+        /* Input Groups */
+        .input-group .input-group-text {
+            background-color: #f8f9fa;
+            border-color: #dee2e6;
+            font-size: 0.9rem;
+        }
+
+        /* Modal Header Gradient */
+        .bg-gradient-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+        }
+
+        .btn-close-white {
+            filter: invert(1) grayscale(100%) brightness(200%);
+        }
+
+        /* Amount Display */
+        #opportunityAmount {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+    </style>
+}
+
+<!-- Header -->
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4">
+    <div class="mb-3 mb-md-0">
+        <h3 class="mb-1">Leads Management</h3>
+        <p class="text-muted mb-0">Manage and track your sales leads</p>
+    </div>
+    <div class="d-flex align-items-center gap-2">
+        <div>
+         
+            <button class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#qualifyLeadModal">
+                <i class="fas fa-check-circle me-2"></i>Sales Qualification
+            </button>
+        </div>
+        <div class="input-group" style="width: 200px;">
+            <span class="input-group-text bg-transparent border-end-0">
+                <i class="fas fa-search text-muted"></i>
+            </span>
+            <input type="text" class="form-control border-start-0" placeholder="Search leads...">
+        </div>
+        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addLeadModal" onclick="location.href='/Lead/AddNewLead'">
+            <i class="fas fa-plus me-2"></i>Add Lead
+        </button>
+    </div>
+      
+</div>
+
+<!-- Stats -->
+<div class="row g-3 mb-4">
+    <div class="col-xl-3 col-md-6">
+        <div class="card stats-card">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h4 class="mb-1">@(Model?.Count ?? 0)</h4>
+                        <p class="text-muted mb-0">Total Leads</p>
+                    </div>
+                    <div class="bg-primary bg-opacity-10 p-2 rounded-circle">
+                        <i class="fas fa-users text-primary fa-lg"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6">
+        <div class="card stats-card">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h4 class="mb-1">6</h4>
+                        <p class="text-muted mb-0">Rejected Leads</p>
+                    </div>
+                    <div class="bg-success bg-opacity-10 p-2 rounded-circle">
+                        <i class="fas fa-check-circle text-warning fa-lg"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6">
+        <div class="card stats-card">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h4 class="mb-1">124</h4>
+                        <p class="text-muted mb-0">Lost Lead</p>
+                    </div>
+                    <div class="bg-info bg-opacity-10 p-2 rounded-circle">
+                        <i class="fas fa-user-xmark text-info fa-lg"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6">
+        <div class="card stats-card">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h4 class="mb-1">24.8%</h4>
+                        <p class="text-muted mb-0">Conversion:Lead To Order</p>
+                    </div>
+                    <div class="bg-warning bg-opacity-10 p-2 rounded-circle">
+                        <i class="fas fa-chart-line text-warning fa-lg"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Leads Table -->
+<div class="card shadow-sm">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                       
+                        <th>Customer Name</th>
+                        <th>Product Involved</th>
+                        <th>Project Type</th>
+                        <th>Status</th> @*  HOT COLD WARM *@
+                        <th>Total Deal Value</th>
+                        <th>Closer Month</th>
+                        <th>Current Stage</th>
+                        <th>Actions</th>
+                    </tr>
+                <tbody>
+                    @if (Model != null && Model.Count > 0)
+                    {
+                        foreach (var item in Model)
+                        {
+                            string statusClass = "bg-secondary";
+                            string statusText = "Unknown";
+                            string stagetext = "Unknown";
+
+                            // Status Mapping
+                            if (item.OpportunityStatusId == 1)
+                            {
+                                statusClass = "bg-primary";
+                                statusText = "Cold";
+                            }
+                            else if (item.OpportunityStatusId == 2)
+                            {
+                                statusClass = "bg-warning text-dark";
+                                statusText = "Warm";
+                            }
+                            else if (item.OpportunityStatusId == 3)
+                            {
+                                statusClass = "bg-success";
+                                statusText = "Hot";
+                            }
+                            else if (item.OpportunityStatusId == 4)
+                            {
+                                statusClass = "bg-danger";
+                                statusText = "Lost";
+                            }
+
+                            if (item.CurrentStageId == 1)
+                                stagetext = "New Lead";
+                            else if (item.CurrentStageId == 2)
+                                stagetext = "Technical Qualification";
+                            else if (item.CurrentStageId == 3)
+                                stagetext = "Qualified Opportunity";
+                            else if (item.CurrentStageId == 4)
+                                stagetext = "Quotation Sent";
+                            else if (item.CurrentStageId == 5)
+                                stagetext = "Negotiation";
+                            else if (item.CurrentStageId == 6)
+                                stagetext = "Sales Order Received";
+                            else if (item.CurrentStageId == 7)
+                                stagetext = "Invoiced";
+                            else if (item.CurrentStageId == 8)
+                                stagetext = "Lost";
+
+                            <tr>
+                                <!-- Hidden LeadId -->
+                                <td style="display:none;">@item.LeadId</td>
+
+                                <!-- Company Name -->
+                                <td class="fw-medium">@item.CompanyName</td>
+
+                                <!-- Product Involved -->
+                                <td>@item.ProductTypeName</td>
+
+                                <!-- Project Type -->
+                                <td>@item.ProjectTypeName</td>
+
+                                <!-- Status -->
+                                <td><span class="badge @statusClass">@statusText</span></td>
+
+                                <!-- Total Deal Value -->
+                                <td class="fw-medium">₹@item.TotalOpportunitySizeInr</td>
+
+                                <!-- Expected closure month -->
+                                <td class="fw-medium">@(item.ExpectedClosureDate?.ToString("MMMM yyyy") ?? "N/A")</td>
+
+                                <!-- Stage -->
+                                <td>@stagetext</td>
+
+                                <!-- Actions -->
+                                <td>
+                                    <button class="btn btn-sm btn-outline-primary me-1"
+                                            onclick="location.href='/Lead/LeadView/@item.LeadId'">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-secondary"
+                                            onclick="location.href='/Lead/Edit/@item.LeadId'">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-danger ms-1"
+                                            onclick="deleteLead(@item.LeadId, '@item.CompanyName')">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="8" class="text-center text-muted">No Leads Found</td>
+                        </tr>
+                    }
+                </tbody>
+              @*   <tbody>
+                    
+
+                    @if(Model != null && Model.Count > 0)
+                    {
+                        foreach (var item in Model)
+                        {
+                            string statusClass = "bg-secondary";
+                            string statusText = "Unknown";
+                            string stagetext = "Unknown";
+
+                            
+                           
+                            
+
+                            <tr>
+                                <!-- Hidden LeadId -->
+                                <td style="display:none;">@item.LeadId</td>
+
+                                <!-- Company Name -->
+                                <td class="fw-medium">
+                                    @item.CompanyName
+                                </td>
+
+                                <!-- Product Involved -->
+                                <td>
+                                    @item.ProductTypeName
+                                </td>
+
+                                <!--Project Type-->
+                                <td>
+                                    @item.ProjectTypeName
+                                </td>
+
+                                <!-- Status -->
+                                <td>
+                                    <span class="badge @statusClass">@statusText</span>
+                                </td>
+
+                                <!-- Total Deal Value -->
+                                <td class="fw-medium">
+                                    ₹@item.TotalOpportunitySizeInr
+                                </td>
+
+
+                                <!-- Expected closure month -->
+                                <td class="fw-medium">
+                                    @(item.ExpectedClosureDate?.ToString("MMMM yyyy") ?? "N/A")
+                                </td>
+                                <td>
+                                    @statusText
+                                </td>
+
+                                <!-- Actions -->
+                                <td>
+                                    <button class="btn btn-sm btn-outline-primary me-1"
+                                            onclick="location.href='/Lead/LeadView/@item.LeadId'">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+
+                                    <button class="btn btn-sm btn-outline-secondary"
+                                            onclick="location.href='/Lead/Edit/@item.LeadId'">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-danger ms-1"
+                                            onclick="deleteLead(@item.LeadId, '@item.CompanyName')">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="5" class="text-center text-muted">No Leads Found</td>
+                        </tr>
+                    }
+                </tbody> *@
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Qualify Lead Modal -->
+<div class="modal fade" id="qualifyLeadModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content border-0 shadow-lg">
+            <div class="modal-header bg-gradient-primary text-white p-3">
+                <h5 class="modal-title fw-bold"><i class="fas fa-shield-alt me-2"></i>Sales Qualification Protocol</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4">
+                <form id="qualifyLeadForm">
+                    <!-- 1. Select Lead to Qualify -->
+                    <div class="mb-4">
+                        <label class="form-label fw-bold text-dark required">Select Lead to Qualify</label>
+                        <div class="dropdown">
+                            <input type="text" id="leadSearchInput" class="form-control dropdown-toggle" 
+                                   placeholder="Search and select lead..." 
+                                   data-bs-toggle="dropdown" aria-expanded="false" 
+                                   onkeyup="filterLeads()" autocomplete="off" required>
+                            <ul class="dropdown-menu w-100 shadow-sm" id="leadSelectMenu" style="max-height: 250px; overflow-y: auto;">
+                                @if (Model != null)
+                                {
+                                    foreach (var lead in Model)
+                                    {
+                                        if (lead.CurrentStageId == 1)
+                                        {
+                                            <li>
+                                                <a class="dropdown-item py-2 border-bottom" href="javascript:void(0)"
+                                                   onclick="selectLead('@lead.LeadId', '@lead.CompanyName', '@lead.ProjectName')">
+                                                    <div class="fw-bold">@lead.CompanyName</div>
+                                                    <small class="text-muted">@lead.ProjectName</small>
+                                                </a>
+                                            </li>
+                                        }
+                                      
+                                    }
+                                }
+                            </ul>
+                            <input type="hidden" name="leadId" id="leadIdHidden">
+                            <input type="hidden" name="companyName" id="companyNameHidden">
+                            <input type="hidden" name="projectName" id="projectNameHidden">
+                        </div>
+                    </div>
+
+                    <!-- 2. BANT ANALYSIS (Sliders) -->
+                    <div class="mb-4 p-3 bg-light rounded border">
+                        <h6 class="fw-bold text-dark mb-3 border-bottom pb-2">BANT ANALYSIS</h6>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">BUDGET (0-10)</label>
+                                <input type="range" class="form-range bant-slider" min="0" max="10" value="0" name="budgetScore" oninput="document.getElementById('budgetValue').textContent = this.value">
+                                <div class="d-flex justify-content-between"><small>0</small><small id="budgetValue" class="text-primary fw-bold">0</small><small>10</small></div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">AUTHORITY (0-10)</label>
+                                <input type="range" class="form-range bant-slider" min="0" max="10" value="0" name="authorityScore" oninput="document.getElementById('authorityValue').textContent = this.value">
+                                <div class="d-flex justify-content-between"><small>0</small><small id="authorityValue" class="text-primary fw-bold">0</small><small>10</small></div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">NEED (0-10)</label>
+                                <input type="range" class="form-range bant-slider" min="0" max="10" value="0" name="needScore" oninput="document.getElementById('needValue').textContent = this.value">
+                                <div class="d-flex justify-content-between"><small>0</small><small id="needValue" class="text-primary fw-bold">0</small><small>10</small></div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">TIMELINE (0-10)</label>
+                                <input type="range" class="form-range bant-slider" min="0" max="10" value="0" name="timelineScore" oninput="document.getElementById('timelineValue').textContent = this.value">
+                                <div class="d-flex justify-content-between"><small>0</small><small id="timelineValue" class="text-primary fw-bold">0</small><small>10</small></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. Document Upload & BANT Score Row -->
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold required text-dark">Document Upload (.docx only)</label>
+                            <input type="file" class="form-control" id="leadAttachment" accept=".docx" onchange="handleFileUpload()" required>
+                            <div id="filePreview" class="mt-2" style="display:none;">
+                                <div class="d-flex align-items-center p-2 border rounded bg-white">
+                                    <span id="fileNameDisplay" class="flex-grow-1 text-truncate small fw-bold text-success"></span>
+                                    <button type="button" class="btn btn-sm text-danger" onclick="removeFile()"><i class="fas fa-times-circle"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold text-dark">BANT Score From API</label>
+                            <input type="text" class="form-control bg-light fw-bold text-center border-primary" name="bantScore" id="calculatedBantScoreInput" readonly value="0">
+                        </div>
+                    </div>
+
+                    <!-- 4. Comment -->
+                    <div class="mb-3">
+                        <label class="form-label fw-bold text-dark required">Comment / Qualification Rationale</label>
+                        <textarea class="form-control" name="comments" rows="3" placeholder="Provide assessment notes..." required></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer bg-light">
+                <button type="button" class="btn btn-outline-danger px-4" onclick="submitBantAssessment('Disqualified')">
+                    <i class="fas fa-ban me-2"></i>DISQUALIFY
+                </button>
+                <button type="button" class="btn btn-success px-4" id="qualifySubmitBtn" onclick="submitBantAssessment('Qualified')">
+                    <i class="fas fa-check me-2"></i>QUALIFY
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script>
+        // --- QUALIFY LEAD PROTOCOL FUNCTIONS ---
+
+        function filterLeads() {
+            const input = document.getElementById('leadSearchInput');
+            const filter = input.value.toLowerCase();
+            const menu = document.getElementById('leadSelectMenu');
+            const items = menu.getElementsByTagName('li');
+            
+            const dropdown = bootstrap.Dropdown.getOrCreateInstance(input);
+            dropdown.show();
+
+            for (let i = 0; i < items.length; i++) {
+                const txtValue = items[i].textContent || items[i].innerText;
+                items[i].style.display = txtValue.toLowerCase().includes(filter) ? "" : "none";
+            }
+        }
+
+        function selectLead(id, company, project) {
+            document.getElementById('leadIdHidden').value = id;
+            document.getElementById('companyNameHidden').value = company;
+            document.getElementById('projectNameHidden').value = project;
+            document.getElementById('leadSearchInput').value = company + " - " + project;
+            document.getElementById('leadSearchInput').classList.remove('is-invalid');
+        }
+
+        async function handleFileUpload() {
+            const fileInput = document.getElementById('leadAttachment');
+            const preview = document.getElementById('filePreview');
+            const fileNameDisplay = document.getElementById('fileNameDisplay');
+            const scoreInput = document.getElementById('calculatedBantScoreInput');
+            
+            if (fileInput.files && fileInput.files[0]) {
+                const file = fileInput.files[0];
+                if (!file.name.toLowerCase().endsWith('.docx')) {
+                    alert('STRICT PROTOCOL: Only .docx assessment files are permitted.');
+                    fileInput.value = "";
+                    return;
+                }
+
+                fileNameDisplay.textContent = `Analyzing: ${file.name}...`;
+                preview.style.display = 'block';
+                fileInput.classList.remove('is-invalid');
+                
+                const formData = new FormData();
+                formData.append('file', file);
+
+                try {
+                    const response = await fetch('https://localhost:7154/api/BantScore/bantScore', {
+                        method: 'POST',
+                        body: formData
+                    });
+
+                    if (response.ok) {
+                        const result = await response.json();
+                        scoreInput.value = result.totalNormalizedScore;
+                        fileNameDisplay.textContent = `✓ ${file.name}`;
+                    } else { throw new Error('Analysis failed'); }
+                } catch (error) {
+                    alert('CRITICAL ERROR: Document analysis failed.');
+                    removeFile();
+                }
+            }
+        }
+
+        function removeFile() {
+            document.getElementById('leadAttachment').value = "";
+            document.getElementById('filePreview').style.display = 'none';
+            document.getElementById('calculatedBantScoreInput').value = "0";
+        }
+
+        function validateProtocolForm() {
+            let isValid = true;
+            const form = document.getElementById('qualifyLeadForm');
+            
+            // Required Field Validation
+            const fields = [
+                { id: 'leadIdHidden', triggerId: 'leadSearchInput' },
+                { id: 'leadAttachment', triggerId: 'leadAttachment' },
+                { id: 'calculatedBantScoreInput', triggerId: 'calculatedBantScoreInput' },
+                { name: 'comments', triggerName: 'comments' }
+            ];
+
+            fields.forEach(field => {
+                let el = field.id ? document.getElementById(field.id) : document.getElementsByName(field.name)[0];
+                let trigger = field.triggerId ? document.getElementById(field.triggerId) : document.getElementsByName(field.triggerName)[0];
+                
+                if (!el.value || el.value === "0" || (el.type === "file" && !el.files.length)) {
+                    trigger.classList.add('is-invalid');
+                    isValid = false;
+                } else {
+                    trigger.classList.remove('is-invalid');
+                }
+            });
+
+            return isValid;
+        }
+
+        async function submitBantAssessment(status) {
+            if (!validateProtocolForm()) {
+                alert("PROTOCOL ERROR: Please complete all required assessment fields marked in red.");
+                return;
+            }
+
+            const industrialMsg = status === 'Qualified' ? 
+                "Promoting this lead to 'SALES QUALIFIED' will permanently lock lead details and promotion is irreversible. Proceed?" :
+                "AUDIT WARNING:\n\nDisqualifying this lead will mark it as 'LOST' in the active pipeline. Proceed?";
+
+            if (!confirm(industrialMsg)) return;
+
+            const form = document.getElementById('qualifyLeadForm');
+            const formData = new FormData();
+            const fileInput = document.getElementById('leadAttachment');
+            
+            const submissionData = {
+                leadId: parseInt(document.getElementById('leadIdHidden').value),
+                companyName: document.getElementById('companyNameHidden').value,
+                projectName: document.getElementById('projectNameHidden').value,
+                budgetScore: parseInt(form.budgetScore.value),
+                authorityScore: parseInt(form.authorityScore.value),
+                needScore: parseInt(form.needScore.value),
+                timelineScore: parseInt(form.timelineScore.value),
+                bantScore: parseInt(document.getElementById('calculatedBantScoreInput').value),
+                comments: form.comments.value,
+                salesStatus: status,
+                userId: 2 
+            };
+
+            formData.append('attachment', fileInput.files[0]);
+            formData.append('jsonData', JSON.stringify(submissionData));
+
+            const $btn = event.target.closest('button');
+            const originalHtml = $btn.innerHTML;
+            $btn.disabled = true;
+            $btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>PROCESSING...';
+
+            try {
+                const response = await fetch('/Lead/SaveBantAssessment', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.json();
+                if (result.success) {
+                    alert("PROTOCOL COMPLETE: Assessment record established successfully.");
+                    location.reload();
+                } else {
+                    alert("SUBMISSION ERROR: " + result.message);
+                    $btn.disabled = false;
+                    $btn.innerHTML = originalHtml;
+                }
+            } catch (error) {
+                alert("CRITICAL SYSTEM ERROR: Failed to communicate with assessment server.");
+                $btn.disabled = false;
+                $btn.innerHTML = originalHtml;
+            }
+        }
+
+        // Remove red marks on input
+        document.querySelectorAll('#qualifyLeadForm input, #qualifyLeadForm textarea').forEach(el => {
+            el.addEventListener('input', function() { this.classList.remove('is-invalid'); });
+        });
+
+        async function deleteLead(id, companyName) {
+            if (!confirm(`Are you sure you want to delete the lead for "${companyName}"? This action cannot be undone.`)) {
+                return;
+            }
+
+            try {
+                const response = await $.ajax({
+                    url: '/Lead/DeleteExistingLead',
+                    type: 'POST',
+                    data: { id: id },
+                    headers: { 'RequestVerificationToken': $('input[name="__RequestVerificationToken"]').val() }
+                });
+
+                if (response.success) {
+                    alert("Lead deleted successfully.");
+                    location.reload();
+                } else {
+                    alert("Error deleting lead: " + (response.message || "Unknown error"));
+                }
+            } catch (error) {
+                console.error('Delete error:', error);
+                alert("Critical error occurred while trying to delete the lead.");
+            }
+        }
+        </script>
+        }

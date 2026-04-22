@@ -1,0 +1,335 @@
+﻿@using Awc_Crm.DTOs
+@model List<PendingOpportunityForApprovalDto>
+@{
+    ViewData["Title"] = "Opportunities";
+    Layout = "_Layout";
+}
+
+<div class="container-fluid">
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="mb-1">Qualified Opportunities</h2>
+            <p class="text-muted mb-0">Track and manage your sales opportunities</p>
+        </div>
+       
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="row g-3 mb-4">
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <h6 class="text-muted mb-1">Total Pipeline</h6>
+                            <h3 class="mb-0">₹42.5M</h3>
+                        </div>
+                        <div class="bg-primary bg-opacity-10 p-2 rounded-circle">
+                            <i class="fas fa-chart-line text-primary"></i>
+                        </div>
+                    </div>
+                    <div class="mt-2">
+                        <span class="text-success small">
+                            <i class="fas fa-arrow-up me-1"></i>15% increase
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <h6 class="text-muted mb-1">Active Deals</h6>
+                            <h3 class="mb-0">24</h3>
+                        </div>
+                        <div class="bg-success bg-opacity-10 p-2 rounded-circle">
+                            <i class="fas fa-briefcase text-success"></i>
+                        </div>
+                    </div>
+                    <div class="mt-2">
+                        <span class="text-success small">
+                            <i class="fas fa-arrow-up me-1"></i>4 new this week
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <h6 class="text-muted mb-1">Win Rate</h6>
+                            <h3 class="mb-0">35%</h3>
+                        </div>
+                        <div class="bg-warning bg-opacity-10 p-2 rounded-circle">
+                            <i class="fas fa-trophy text-warning"></i>
+                        </div>
+                    </div>
+                    <div class="mt-2">
+                        <span class="text-success small">
+                            <i class="fas fa-arrow-up me-1"></i>5% increase
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <h6 class="text-muted mb-1">Avg Deal Size</h6>
+                            <h3 class="mb-0">₹1.8M</h3>
+                        </div>
+                        <div class="bg-info bg-opacity-10 p-2 rounded-circle">
+                            <i class="fas fa-rupee-sign text-info"></i>
+                        </div>
+                    </div>
+                    <div class="mt-2">
+                        <span class="text-danger small">
+                            <i class="fas fa-arrow-down me-1"></i>8% decrease
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <div class="row g-3">
+                <div class="col-md-3">
+                    <label class="form-label">Stage</label>
+                    <select class="form-select">
+                        <option value="">All Stages</option>
+                        <option value="prospecting">Prospecting</option>
+                        <option value="qualification">Qualification</option>
+                        <option value="proposal">Proposal</option>
+                        <option value="negotiation">Negotiation</option>
+                        <option value="closed_won">Closed Won</option>
+                        <option value="closed_lost">Closed Lost</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Probability</label>
+                    <select class="form-select">
+                        <option value="">All Probabilities</option>
+                        <option value="high">High (80-100%)</option>
+                        <option value="medium">Medium (50-79%)</option>
+                        <option value="low">Low (0-49%)</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Sales Rep</label>
+                    <select class="form-select">
+                        <option value="">All Sales Reps</option>
+                        <option value="asmar">asmar asmar</option>
+                        <option value="sarah">Jems Yadavn</option>
+                        <option value="mike">prashant singh</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Close Date</label>
+                    <select class="form-select">
+                        <option value="">All Dates</option>
+                        <option value="this_week">This Week</option>
+                        <option value="this_month">This Month</option>
+                        <option value="next_quarter">Next Quarter</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Opportunities Table -->
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Account</th>
+                            <th>Project</th>
+                            <th>Pending Till</th>
+                            <th>Status</th>
+                            <th>Qualify By</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null && Model.Count > 0)
+                        {
+                            foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td class="fw-medium">@item.CompanyName</td>
+                                    <td>@item.ProjectName</td>
+                                    <td>@item.CreatedAt?.ToString("dd-MMM-yyyy")</td>
+                                    <td>
+                                        <span class="badge bg-@(item.StatusName?.ToLower() == "approved" ? "success" : "warning")">
+                                            @item.StatusName
+                                        </span>
+                                    </td>
+                                    <td>@item.CreatedBy</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline-primary" onclick="location.href='/Opportunities/ViewLead/@item.LeadId'">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-secondary" onclick="openApprovalModal(@item.LeadId, '@(item.CompanyName?.Replace("'", "\\'"))', '@(item.ProjectName?.Replace("'", "\\'"))')">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="6" class="text-center py-4">
+                                    <i class="fas fa-inbox fa-2x text-muted mb-2 d-block"></i>
+                                    No opportunities found
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Approval Decision Modal -->
+<div class="modal fade" id="approvalDecisionModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Confirm Approval Decision</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+
+                <form id="approvalForm">
+                    <input type="hidden" id="approvalLeadId" />
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Lead Name</label>
+                        <input type="text" class="form-control bg-light" id="approvalLeadName" readonly />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Project Name</label>
+                        <input type="text" class="form-control bg-light" id="approvalProjectName" readonly />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Comment / Remarks</label>
+                        <textarea class="form-control" id="approvalComment" rows="3" placeholder="Add any remarks or notes..."></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer d-flex justify-content-between w-100">
+                <div>
+                    <button type="button" class="btn btn-warning" onclick="submitApprovalDecision('Missed')">
+                        <i class="fas fa-exclamation-circle me-1"></i>Missed Opportunity
+                    </button>
+                </div>
+                <div class="d-flex gap-2">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-danger" onclick="submitApprovalDecision('Rejected')">
+                        <i class="fas fa-times me-1"></i>Reject
+                    </button>
+                    <button type="button" class="btn btn-success" onclick="submitApprovalDecision('Approved')">
+                        <i class="fas fa-check me-1"></i>Approve
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/decision-confirm-dialog.js" asp-append-version="true"></script>
+    <script>
+        let currentLeadId = null;
+
+        function openApprovalModal(leadId, companyName, projectName) {
+            currentLeadId = leadId;
+            document.getElementById('approvalLeadId').value = leadId;
+            document.getElementById('approvalLeadName').value = companyName || '';
+            document.getElementById('approvalProjectName').value = projectName || '';
+            document.getElementById('approvalComment').value = '';
+
+            const modal = new bootstrap.Modal(document.getElementById('approvalDecisionModal'));
+            modal.show();
+        }
+
+        async function submitApprovalDecision(decision) {
+            const leadId = parseInt(document.getElementById('approvalLeadId').value);
+            const comment = document.getElementById('approvalComment').value;
+
+            if (!leadId) {
+                alert('Invalid lead selected.');
+                return;
+            }
+
+            const isConfirmed = await showDecisionConfirmDialog({
+                title: 'Confirm Decision',
+                message: 'Once you submit this decision, you cannot reverse it.',
+                yesText: 'Yes',
+                noText: 'No'
+            });
+
+            if (!isConfirmed) {
+                return;
+            }
+
+            try {
+                const response = await fetch('/Opportunities/UpdateOpportunityDecision', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        leadId: leadId,
+                        decision: decision,
+                        comment: comment,
+                        updatedBy: @(ViewBag.CurrentUserId ?? 2)
+                    })
+                });
+
+                const result = await response.json();
+                if (result.success) {
+                    alert(result.message || 'Approval decision submitted successfully.');
+                    location.reload();
+                    return;
+                }
+
+                alert(result.message || 'Failed to submit approval decision.');
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Unable to submit approval decision. Please try again.');
+            }
+        }
+
+        // Filter functionality
+        document.getElementById('stageFilter')?.addEventListener('change', applyFilters);
+        document.getElementById('probabilityFilter')?.addEventListener('change', applyFilters);
+        document.getElementById('salesRepFilter')?.addEventListener('change', applyFilters);
+        document.getElementById('dateFilter')?.addEventListener('change', applyFilters);
+
+        function applyFilters() {
+            const stage = document.getElementById('stageFilter')?.value || '';
+            const probability = document.getElementById('probabilityFilter')?.value || '';
+            const salesRep = document.getElementById('salesRepFilter')?.value || '';
+            const dateFilter = document.getElementById('dateFilter')?.value || '';
+
+            window.location.href = `/Opportunities/Index?stage=${encodeURIComponent(stage)}&probability=${encodeURIComponent(probability)}&salesRep=${encodeURIComponent(salesRep)}&dateFilter=${encodeURIComponent(dateFilter)}`;
+        }
+    </script>
+}

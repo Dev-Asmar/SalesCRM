@@ -1,0 +1,675 @@
+﻿@{
+    ViewData["Title"] = "Negotiations";
+    Layout = "_Layout";
+}
+
+<div class="container-fluid">
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="mb-1">Negotiations</h2>
+            <p class="text-muted mb-0">Track and manage deal negotiations</p>
+        </div>
+        <div>
+            <button class="btn btn-primary me-2">
+                <i class="fas fa-sync-alt me-2"></i>Refresh
+            </button>
+            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addNegotiationModal">
+                <i class="fas fa-plus me-2"></i>Add Note
+            </button>
+        </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="row g-3 mb-4">
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <h6 class="text-muted mb-1">Active Negotiations</h6>
+                            <h3 class="mb-0">12</h3>
+                        </div>
+                        <div class="bg-primary bg-opacity-10 p-2 rounded-circle">
+                            <i class="fas fa-handshake text-primary"></i>
+                        </div>
+                    </div>
+                    <div class="mt-2">
+                        <span class="text-success small">
+                            <i class="fas fa-arrow-up me-1"></i>3 new this week
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <h6 class="text-muted mb-1">Avg Negotiation Days</h6>
+                            <h3 class="mb-0">24</h3>
+                        </div>
+                        <div class="bg-warning bg-opacity-10 p-2 rounded-circle">
+                            <i class="fas fa-calendar-alt text-warning"></i>
+                        </div>
+                    </div>
+                    <div class="mt-2">
+                        <span class="text-danger small">
+                            <i class="fas fa-arrow-up me-1"></i>5 days longer
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <h6 class="text-muted mb-1">Total Deal Value</h6>
+                            <h3 class="mb-0">₹38.5M</h3>
+                        </div>
+                        <div class="bg-success bg-opacity-10 p-2 rounded-circle">
+                            <i class="fas fa-rupee-sign text-success"></i>
+                        </div>
+                    </div>
+                    <div class="mt-2">
+                        <span class="text-success small">
+                            <i class="fas fa-arrow-up me-1"></i>₹12M in pipeline
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <h6 class="text-muted mb-1">Win Probability</h6>
+                            <h3 class="mb-0">72%</h3>
+                        </div>
+                        <div class="bg-info bg-opacity-10 p-2 rounded-circle">
+                            <i class="fas fa-chart-line text-info"></i>
+                        </div>
+                    </div>
+                    <div class="mt-2">
+                        <span class="text-success small">
+                            <i class="fas fa-arrow-up me-1"></i>8% increase
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <div class="row g-3">
+                <div class="col-md-3">
+                    <label class="form-label">Negotiation Stage</label>
+                    <select class="form-select">
+                        <option value="">All Stages</option>
+                        <option value="initial">Initial Discussion</option>
+                        <option value="price">Price Negotiation</option>
+                        <option value="terms">Terms Discussion</option>
+                        <option value="final">Final Review</option>
+                        <option value="stalled">Stalled</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Deal Size</label>
+                    <select class="form-select">
+                        <option value="">All Sizes</option>
+                        <option value="small">Small (< ₹1M)</option>
+                        <option value="medium">Medium (₹1M-₹5M)</option>
+                        <option value="large">Large (₹5M-₹20M)</option>
+                        <option value="enterprise">Enterprise (₹20M+)</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Next Follow-up</label>
+                    <select class="form-select">
+                        <option value="">All Dates</option>
+                        <option value="today">Today</option>
+                        <option value="week">This Week</option>
+                        <option value="overdue">Overdue</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Assigned To</label>
+                    <select class="form-select">
+                        <option value="">All Team</option>
+                        <option value="asmar">asmar asmar</option>
+                        <option value="sarah">Jems Yadavn</option>
+                        <option value="mike">prashant singh</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Negotiations Kanban Board -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <h5 class="card-title mb-4">Negotiations Pipeline</h5>
+            <div class="row">
+                <!-- Initial Discussion Column -->
+                <div class="col-md-3">
+                    <div class="card bg-light border">
+                        <div class="card-header bg-light">
+                            <h6 class="mb-0">Initial Discussion <span class="badge bg-secondary">4</span></h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="negotiation-card mb-3">
+                                <div class="card border">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between align-items-start mb-2">
+                                            <div class="fw-medium">TechCorp Enterprise</div>
+                                            <span class="badge bg-primary">₹8.5M</span>
+                                        </div>
+                                        <p class="small text-muted mb-2">Initial pricing discussion with asmar Doe</p>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <small class="text-muted">Updated: 2 hours ago</small>
+                                            <img src="https://i.pravatar.cc/24?img=1" class="rounded-circle" width="24" height="24">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Price Negotiation Column -->
+                <div class="col-md-3">
+                    <div class="card bg-light border">
+                        <div class="card-header bg-light">
+                            <h6 class="mb-0">Price Negotiation <span class="badge bg-warning">5</span></h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="negotiation-card mb-3">
+                                <div class="card border">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between align-items-start mb-2">
+                                            <div class="fw-medium">Global Solutions</div>
+                                            <span class="badge bg-warning">₹12M</span>
+                                        </div>
+                                        <p class="small text-muted mb-2">Counter offer sent, waiting response</p>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <small class="text-danger">
+                                                <i class="fas fa-clock me-1"></i>Overdue
+                                            </small>
+                                            <img src="https://i.pravatar.cc/24?img=3" class="rounded-circle" width="24" height="24">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Terms Discussion Column -->
+                <div class="col-md-3">
+                    <div class="card bg-light border">
+                        <div class="card-header bg-light">
+                            <h6 class="mb-0">Terms Discussion <span class="badge bg-info">2</span></h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="negotiation-card mb-3">
+                                <div class="card border">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between align-items-start mb-2">
+                                            <div class="fw-medium">Innovate Ltd</div>
+                                            <span class="badge bg-info">₹4.2M</span>
+                                        </div>
+                                        <p class="small text-muted mb-2">Finalizing SLA and support terms</p>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <small class="text-success">
+                                                <i class="fas fa-calendar me-1"></i>Tomorrow
+                                            </small>
+                                            <img src="https://i.pravatar.cc/24?img=4" class="rounded-circle" width="24" height="24">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Final Review Column -->
+                <div class="col-md-3">
+                    <div class="card bg-light border">
+                        <div class="card-header bg-light">
+                            <h6 class="mb-0">Final Review <span class="badge bg-success">1</span></h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="negotiation-card mb-3">
+                                <div class="card border">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between align-items-start mb-2">
+                                            <div class="fw-medium">Digital Co</div>
+                                            <span class="badge bg-success">₹2.8M</span>
+                                        </div>
+                                        <p class="small text-muted mb-2">Legal review in progress</p>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <small class="text-muted">Today, 3 PM</small>
+                                            <img src="https://i.pravatar.cc/24?img=1" class="rounded-circle" width="24" height="24">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="card shadow-sm mt-4">
+        <div class="card-body">
+            <h5 class="card-title mb-4">All Negotiations</h5>
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Deal</th>
+                            <th>Customer</th>
+                            <th>Stage</th>
+                            <th>Current Offer</th>
+                            <th>Target Price</th>
+                            <th>Gap</th>
+                            <th>Last Contact</th>
+                            <th>Next Step</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div class="fw-medium">Enterprise Software</div>
+                                <small class="text-muted">#OPP-2024-001</small>
+                            </td>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <img src="https://i.pravatar.cc/30?img=1" class="rounded-circle me-2" width="24" height="24">
+                                    <div class="fw-medium">TechCorp Inc</div>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="badge bg-success">Final Review</span>
+                            </td>
+                            <td class="fw-bold">₹8,200,000</td>
+                            <td class="fw-bold">₹8,500,000</td>
+                            <td>
+                                <span class="badge bg-success">-3.5%</span>
+                            </td>
+                            <td>
+                                <div>Today</div>
+                                <small class="text-muted">2 hours ago</small>
+                            </td>
+                            <td>
+                                <div>Legal Review</div>
+                                <small class="text-muted">Due: Tomorrow</small>
+                            </td>
+                            <td>
+                                <button class="btn btn-sm btn-outline-primary me-1">
+                                    <i class="fas fa-comments"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-success">
+                                    <i class="fas fa-check"></i>
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <div class="fw-medium">Cloud Migration</div>
+                                <small class="text-muted">#OPP-2024-002</small>
+                            </td>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <img src="https://i.pravatar.cc/30?img=5" class="rounded-circle me-2" width="24" height="24">
+                                    <div class="fw-medium">Global Solutions</div>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="badge bg-warning">Price Negotiation</span>
+                            </td>
+                            <td class="fw-bold">₹10,200,000</td>
+                            <td class="fw-bold">₹12,000,000</td>
+                            <td>
+                                <span class="badge bg-danger">-15%</span>
+                            </td>
+                            <td>
+                                <div>Yesterday</div>
+                                <small class="text-muted">Counter offer sent</small>
+                            </td>
+                            <td>
+                                <div>Await Response</div>
+                                <small class="text-danger">Overdue</small>
+                            </td>
+                            <td>
+                                <button class="btn btn-sm btn-outline-primary me-1">
+                                    <i class="fas fa-comments"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-warning">
+                                    <i class="fas fa-redo"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+    <!-- Recent Negotiation Activity -->
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <h5 class="card-title mb-4">Recent Negotiation Activity</h5>
+            <div class="timeline">
+                <!-- Timeline Item -->
+                <div class="timeline-item">
+                    <div class="timeline-marker bg-success"></div>
+                    <div class="timeline-content">
+                        <div class="d-flex justify-content-between">
+                            <h6 class="mb-1">Price Agreement Reached</h6>
+                            <small class="text-muted">2 hours ago</small>
+                        </div>
+                        <p class="mb-1">TechCorp agreed to ₹8.2M after 3 rounds of negotiation</p>
+                        <small class="text-muted">
+                            <i class="fas fa-user me-1"></i>asmar asmar
+                            <i class="fas fa-building ms-3 me-1"></i>TechCorp Inc
+                        </small>
+                    </div>
+                </div>
+
+                <!-- Timeline Item -->
+                <div class="timeline-item">
+                    <div class="timeline-marker bg-warning"></div>
+                    <div class="timeline-content">
+                        <div class="d-flex justify-content-between">
+                            <h6 class="mb-1">Counter Offer Sent</h6>
+                            <small class="text-muted">Yesterday</small>
+                        </div>
+                        <p class="mb-1">Sent revised proposal to Global Solutions with 15% discount</p>
+                        <small class="text-muted">
+                            <i class="fas fa-user me-1"></i>Jems Yadavn
+                            <i class="fas fa-building ms-3 me-1"></i>Global Solutions
+                        </small>
+                    </div>
+                </div>
+
+                <!-- Timeline Item -->
+                <div class="timeline-item">
+                    <div class="timeline-marker bg-info"></div>
+                    <div class="timeline-content">
+                        <div class="d-flex justify-content-between">
+                            <h6 class="mb-1">Terms Negotiated</h6>
+                            <small class="text-muted">2 days ago</small>
+                        </div>
+                        <p class="mb-1">Agreed on 24/7 support and 99.9% SLA with Innovate Ltd</p>
+                        <small class="text-muted">
+                            <i class="fas fa-user me-1"></i>prashant singh
+                            <i class="fas fa-building ms-3 me-1"></i>Innovate Ltd
+                        </small>
+                    </div>
+                </div>
+
+                <!-- Timeline Item -->
+                <div class="timeline-item">
+                    <div class="timeline-marker bg-danger"></div>
+                    <div class="timeline-content">
+                        <div class="d-flex justify-content-between">
+                            <h6 class="mb-1">Negotiation Stalled</h6>
+                            <small class="text-muted">3 days ago</small>
+                        </div>
+                        <p class="mb-1">Future Tech negotiations paused pending budget approval</p>
+                        <small class="text-muted">
+                            <i class="fas fa-user me-1"></i>asmar asmar
+                            <i class="fas fa-building ms-3 me-1"></i>Future Tech
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Negotiation Details Table -->
+ @*    <div class="card shadow-sm mt-4">
+        <div class="card-body">
+            <h5 class="card-title mb-4">All Negotiations</h5>
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Deal</th>
+                            <th>Customer</th>
+                            <th>Stage</th>
+                            <th>Current Offer</th>
+                            <th>Target Price</th>
+                            <th>Gap</th>
+                            <th>Last Contact</th>
+                            <th>Next Step</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div class="fw-medium">Enterprise Software</div>
+                                <small class="text-muted">#OPP-2024-001</small>
+                            </td>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <img src="https://i.pravatar.cc/30?img=1" class="rounded-circle me-2" width="24" height="24">
+                                    <div class="fw-medium">TechCorp Inc</div>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="badge bg-success">Final Review</span>
+                            </td>
+                            <td class="fw-bold">₹8,200,000</td>
+                            <td class="fw-bold">₹8,500,000</td>
+                            <td>
+                                <span class="badge bg-success">-3.5%</span>
+                            </td>
+                            <td>
+                                <div>Today</div>
+                                <small class="text-muted">2 hours ago</small>
+                            </td>
+                            <td>
+                                <div>Legal Review</div>
+                                <small class="text-muted">Due: Tomorrow</small>
+                            </td>
+                            <td>
+                                <button class="btn btn-sm btn-outline-primary me-1">
+                                    <i class="fas fa-comments"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-success">
+                                    <i class="fas fa-check"></i>
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <div class="fw-medium">Cloud Migration</div>
+                                <small class="text-muted">#OPP-2024-002</small>
+                            </td>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <img src="https://i.pravatar.cc/30?img=5" class="rounded-circle me-2" width="24" height="24">
+                                    <div class="fw-medium">Global Solutions</div>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="badge bg-warning">Price Negotiation</span>
+                            </td>
+                            <td class="fw-bold">₹10,200,000</td>
+                            <td class="fw-bold">₹12,000,000</td>
+                            <td>
+                                <span class="badge bg-danger">-15%</span>
+                            </td>
+                            <td>
+                                <div>Yesterday</div>
+                                <small class="text-muted">Counter offer sent</small>
+                            </td>
+                            <td>
+                                <div>Await Response</div>
+                                <small class="text-danger">Overdue</small>
+                            </td>
+                            <td>
+                                <button class="btn btn-sm btn-outline-primary me-1">
+                                    <i class="fas fa-comments"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-warning">
+                                    <i class="fas fa-redo"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div> *@
+
+<!-- Add Negotiation Note Modal -->
+<div class="modal fade" id="addNegotiationModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Add Negotiation Note</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="mb-3">
+                        <label class="form-label">Select Deal</label>
+                        <select class="form-select" required>
+                            <option value="">Select Deal</option>
+                            <option value="techcorp">TechCorp Enterprise (#OPP-2024-001)</option>
+                            <option value="global">Global Solutions (#OPP-2024-002)</option>
+                            <option value="innovate">Innovate Ltd (#OPP-2024-003)</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Negotiation Stage</label>
+                        <select class="form-select" required>
+                            <option value="initial">Initial Discussion</option>
+                            <option value="price">Price Negotiation</option>
+                            <option value="terms">Terms Discussion</option>
+                            <option value="final">Final Review</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Current Offer (₹)</label>
+                        <input type="number" class="form-control" placeholder="Enter current offer amount">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Notes</label>
+                        <textarea class="form-control" rows="4" placeholder="Enter negotiation details, discussion points, next steps..."></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Next Follow-up Date</label>
+                        <input type="date" class="form-control">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary">Save Note</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Timeline Styles */
+    .timeline {
+        position: relative;
+        padding-left: 30px;
+    }
+
+    .timeline-item {
+        position: relative;
+        padding-bottom: 20px;
+    }
+
+    .timeline-marker {
+        position: absolute;
+        left: -30px;
+        top: 0;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+    }
+
+    .timeline-content {
+        padding-left: 10px;
+    }
+
+    /* Negotiation Card Styles */
+    .negotiation-card {
+        cursor: grab;
+    }
+
+        .negotiation-card:active {
+            cursor: grabbing;
+        }
+</style>
+
+@section Scripts {
+    <script>
+        // Simple drag and drop for kanban board
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.negotiation-card');
+            const columns = document.querySelectorAll('.card-body');
+
+            cards.forEach(card => {
+                card.setAttribute('draggable', 'true');
+
+                card.addEventListener('dragstart', function(e) {
+                    e.dataTransfer.setData('text/plain', this.id);
+                    this.classList.add('dragging');
+                });
+
+                card.addEventListener('dragend', function() {
+                    this.classList.remove('dragging');
+                });
+            });
+
+            columns.forEach(column => {
+                column.addEventListener('dragover', function(e) {
+                    e.preventDefault();
+                    this.classList.add('drag-over');
+                });
+
+                column.addEventListener('dragleave', function() {
+                    this.classList.remove('drag-over');
+                });
+
+                column.addEventListener('drop', function(e) {
+                    e.preventDefault();
+                    this.classList.remove('drag-over');
+
+                    const cardId = e.dataTransfer.getData('text/plain');
+                    const card = document.getElementById(cardId);
+
+                    if (card) {
+                        this.appendChild(card);
+                    }
+                });
+            });
+        });
+    </script>
+}

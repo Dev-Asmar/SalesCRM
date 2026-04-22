@@ -1,0 +1,518 @@
+﻿@{
+    ViewData["Title"] = "CRM Dashboard";
+    Layout = "_Layout";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/chart.js">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    
+}
+
+<!-- TOP BAR -->
+<div class="top-bar" style="padding:18px 24px; background:#ffffff; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.06); margin-bottom:20px;">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center">
+
+        <!-- Left Content -->
+        <div style="margin-bottom:12px;">
+            <h3 style="margin:0; font-weight:700; color:#1f2937; letter-spacing:0.3px;">
+                Dashboard
+            </h3>
+            <p style="margin:4px 0 0; font-size:14px; font-weight:500; color:#6b7280;">
+                Welcome back,
+                <span style="font-weight:600; color:#111827;">Jems Yadav</span>.
+                Here's what's happening today.
+            </p>
+        </div>
+
+        <!-- Right Search -->
+        @*     <div class="d-flex align-items-center">
+            <div class="input-group" style="width:260px; border-radius:8px; overflow:hidden; box-shadow:0 2px 6px rgba(0,0,0,0.08);">
+                <span class="input-group-text" style="background:#f9fafb; border:none; padding:10px 12px;">
+                    <i class="fas fa-search" style="color:#6b7280;"></i>
+                </span>
+                <input type="text"
+                       class="form-control"
+                       placeholder="Search..."
+                       style="border:none; font-size:14px; font-weight:500; padding:10px; outline:none;">
+            </div>
+        </div> *@
+        <div class="d-flex gap-2">
+            <!-- Date Range Picker -->
+            <div class="dropdown">
+                <button class="btn btn-outline-secondary dropdown-toggle" type="button"
+                        data-bs-toggle="dropdown">
+                    <i class="fas fa-calendar-alt me-2"></i>Last 30 Days
+                </button>
+                <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="#" onclick="setDateRange('today')">Today</a></li>
+                    <li><a class="dropdown-item" href="#" onclick="setDateRange('yesterday')">Yesterday</a></li>
+                    <li><a class="dropdown-item" href="#" onclick="setDateRange('last7')">Last 7 Days</a></li>
+                    <li><a class="dropdown-item" href="#" onclick="setDateRange('last30')">Last 30 Days</a></li>
+                    <li><a class="dropdown-item" href="#" onclick="setDateRange('thisMonth')">This Month</a></li>
+                    <li><a class="dropdown-item" href="#" onclick="setDateRange('lastMonth')">Last Month</a></li>
+                    <li><a class="dropdown-item" href="#" onclick="setDateRange('thisQuarter')">This Quarter</a></li>
+                    <li><a class="dropdown-item" href="#" onclick="setDateRange('thisYear')">This Year</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li>
+                        <a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#customDateModal">
+                            <i class="fas fa-calendar-day me-2"></i>Custom Range
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Custom Date Range Modal -->
+            <div class="modal fade" id="customDateModal" tabindex="-1" aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title">Custom Date Range</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <form id="customDateForm">
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label">Start Date</label>
+                                        <input type="date" class="form-control" id="startDate" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">End Date</label>
+                                        <input type="date" class="form-control" id="endDate" required>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                            <button type="button" class="btn btn-primary" onclick="applyCustomDateRange()">Apply Range</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- KPI CARDS -->
+    <div class="row g-3 mb-4">
+        <div class="col-xl-3 col-md-6">
+            <div class="card kpi-card card-gradient-1 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <h6 class=" mb-1">Sales</h6>
+                            <h2 class="text-white mb-2">₹15.2Cr</h2>
+                            <span class="badge bg-white text-primary">
+                                <i class="fas fa-arrow-up me-1"></i>12.5%
+                            </span>
+                        </div>
+                        <div class="bg-white bg-opacity-25 p-2 rounded-circle text-white fw-bold">
+                            ₹
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+            <div class="card kpi-card card-gradient-2 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <h6 class="text-white-100 mb-1">Active Leads</h6>
+                            <h2 class=" mb-2">248</h2>
+                            <span class="badge bg-white text-danger">
+                                <i class="fas fa-arrow-up me-1"></i>8 new
+                            </span>
+                        </div>
+                        <div class="bg-white bg-opacity-25 p-2 rounded-circle">
+                            <i class="fas fa-users fa-xl text-white"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+            <div class="card kpi-card card-gradient-3 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <h6 class=" mb-1">Conversion Rate</h6>
+                            <h2 class="text-white mb-2">14.8%</h2>
+                            <span class="badge bg-white text-success">
+                                <i class="fas fa-arrow-up me-1"></i>2.4%
+                            </span>
+                        </div>
+                        <div class="bg-white bg-opacity-25 p-2 rounded-circle">
+                            <i class="fas fa-chart-line fa-xl text-white"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+            <div class="card kpi-card card-gradient-4 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <h6 class="text-white-100 mb-1">Avg Deal Size</h6>
+                            <h2 class="text-white mb-2">₹2.4Cr</h2>
+                            <span class="badge bg-white text-warning">
+                                <i class="fas fa-arrow-down me-1"></i>3.2%
+                            </span>
+                        </div>
+                        <div class="bg-white bg-opacity-25 p-2 rounded-circle">
+                            <i class="fas fa-handshake fa-xl text-white"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CENTERED CHARTS ROW - ALL IN ONE ROW -->
+    <div class="row g-4 mb-4">
+        <!-- Left Chart - Sales Performance -->
+        <div class="col-lg-4 col-md-6">
+            <div class="card shadow-sm chart-card">
+                <div class="card-body chart-card-body">
+                    <h5 class="card-title chart-title">Sales Performance</h5>
+                    <div class="chart-container">
+                        <canvas id="salesChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Center Chart - Funnel (Main Focus) -->
+        <div class="col-lg-4 col-md-12">
+            <div class="card shadow-sm chart-card">
+                <div class="card-body chart-card-body">
+                    <h5 class="card-title chart-title text-center">Sales Funnel</h5>
+                    <div class="funnel-container">
+                        <div class="centered-funnel">
+                            <!-- Leads Stage -->
+                            <div class="funnel-stage"
+                                 style="width: 95%; background: linear-gradient(135deg, #667eea, #764ba2);">
+                                <div class="d-flex justify-content-between align-items-center px-3 py-2">
+                                    <span class="text-white fw-bold small">TOTAL LEADS</span>
+                                    <span class="badge bg-white text-dark fs-6">100</span>
+                                </div>
+                            </div>
+
+                            <!-- Opportunities Stage -->
+                            <div class="funnel-stage"
+                                 style="width: 80%; background: linear-gradient(135deg, #4facfe, #00f2fe);">
+                                <div class="d-flex justify-content-between align-items-center px-3 py-2">
+                                    <span class="text-white fw-bold small">OPPORTUNITIES</span>
+                                    <span class="badge bg-white text-dark fs-6">95</span>
+                                </div>
+                            </div>
+
+                            <!-- Negotiation Stage -->
+                            <div class="funnel-stage"
+                                 style="width: 65%; background: linear-gradient(135deg, #059669, #047857) !important;
+            border: 2px solid #10b981;">
+                                <div class="d-flex justify-content-between align-items-center px-3 py-2">
+                                    <span class="text-white fw-bold small">QUOTATION</span>
+                                    <span class="badge bg-white text-dark fs-6">80</span>
+                                </div>
+                            </div>
+
+                            <!-- Quotation Stage -->
+                            <div class="funnel-stage"
+                                 style="width: 50%; background: linear-gradient(135deg, #d97706, #b45309) !important;border: 2px solid #f59e0b;">
+                                <div class="d-flex justify-content-between align-items-center px-3 py-2">
+                                    <span class="text-white fw-bold small">ORDERS</span>
+                                    <span class="badge bg-white text-dark fs-6">50</span>
+                                </div>
+                            </div>
+
+                           
+                        </div>
+                    </div>
+
+                    <!-- Compact Conversion Stats -->
+                  
+                        <div class="text-center mt-2 pt-2 border-top">
+                            <small class="text-muted">Overall Conversion</small>
+                            <div class="fw-bold text-success fs-5">50%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Chart - Lead Sources -->
+        <div class="col-lg-4 col-md-6">
+            <div class="card shadow-sm chart-card">
+                <div class="card-body chart-card-body">
+                    <h5 class="card-title chart-title">Lead Sources</h5>
+                    <div class="chart-container">
+                        <canvas id="sourceChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LEADS TABLE -->
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <h5 class="card-title mb-3">Total Records</h5>
+
+            <!-- Column Filter -->
+            <div class="mb-3">
+                <strong>Show / Hide Columns:</strong><br />
+                <label class="me-2"><input type="checkbox" checked onclick="toggleColumn(1)"> Company</label>
+                <label class="me-2"><input type="checkbox" checked onclick="toggleColumn(2)"> Status</label>
+                <label class="me-2"><input type="checkbox" checked onclick="toggleColumn(3)"> Contact</label>
+                <label class="me-2"><input type="checkbox" checked onclick="toggleColumn(6)"> Amount</label>
+                <label class="me-2"><input type="checkbox" checked onclick="toggleColumn(7)"> Date</label>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle text-center" id="leadTable">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Lead Name</th>
+                            <th>Company</th>
+                            <th>Status</th>
+                            <th>Contact</th>
+                            <th>Created By</th>
+                            <th>Stage</th>
+                            <th>Total Amount</th>
+                            <th>Created Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Rahul Sharma</td>
+                            <td>Tata Motors</td>
+                            <td><span class="badge bg-success">Contacted</span></td>
+                            <td>9876543210</td>
+                            <td>Admin</td>
+                            <td><span class="badge bg-info">Follow-up</span></td>
+                            <td>₹1,20,000</td>
+                            <td>10-Jan-2026</td>
+                            <td>
+                                <button class="btn btn-sm btn-primary view-lead-btn"
+                                        data-lead-id="1">
+                                    View
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Anjali Verma</td>
+                            <td>Infosys</td>
+                            <td><span class="badge bg-warning text-dark">Pending</span></td>
+                            <td>9898989898</td>
+                            <td>Sales</td>
+                            <td><span class="badge bg-warning text-dark">Negotiation</span></td>
+                            <td>₹2,50,000</td>
+                            <td>11-Jan-2026</td>
+                            <td>
+                                <button class="btn btn-sm btn-primary view-lead-btn"
+                                        data-lead-id="2">
+                                    View
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Amit Singh</td>
+                            <td>Wipro</td>
+                            <td><span class="badge bg-primary">New</span></td>
+                            <td>9123456789</td>
+                            <td>Admin</td>
+                            <td><span class="badge bg-secondary">Lead</span></td>
+                            <td>₹95,000</td>
+                            <td>12-Jan-2026</td>
+                            <td>
+                                <button class="btn btn-sm btn-primary view-lead-btn"
+                                        data-lead-id="3">
+                                    View
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Pooja Mehta</td>
+                            <td>HDFC Bank</td>
+                            <td><span class="badge bg-danger">Lost</span></td>
+                            <td>9012345678</td>
+                            <td>Sales</td>
+                            <td><span class="badge bg-danger">Closed</span></td>
+                            <td>₹1,80,000</td>
+                            <td>13-Jan-2026</td>
+                            <td>
+                                <button class="btn btn-sm btn-primary view-lead-btn"
+                                        data-lead-id="4">
+                                    View
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Vikas Yadav</td>
+                            <td>Reliance</td>
+                            <td><span class="badge bg-success">Won</span></td>
+                            <td>9988776655</td>
+                            <td>Admin</td>
+                            <td><span class="badge bg-success">Completed</span></td>
+                            <td>₹3,20,000</td>
+                            <td>14-Jan-2026</td>
+                            <td>
+                                <button class="btn btn-sm btn-primary view-lead-btn"
+                                        data-lead-id="5">
+                                    View
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleColumn(index) {
+            const table = document.getElementById("leadTable");
+            for (let row of table.rows) {
+                row.cells[index].classList.toggle("d-none");
+            }
+        }
+    </script>
+
+@section Scripts {
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+        <script>
+            // Initialize Charts
+            document.addEventListener('DOMContentLoaded', function() {
+                // Sales Chart - Left Side
+                const salesCtx = document.getElementById('salesChart').getContext('2d');
+                new Chart(salesCtx, {
+                    type: 'line',
+                    data: {
+                        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                        datasets: [{
+                            label: 'Revenue (₹Cr)',
+                            data: [12, 19, 15, 25, 22, 30],
+                            borderColor: '#6f42c1',
+                            backgroundColor: 'rgba(111, 66, 193, 0.1)',
+                            borderWidth: 2,
+                            fill: true,
+                            tension: 0.4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                display: false
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                grid: {
+                                    drawBorder: false
+                                },
+                                ticks: {
+                                    callback: function(value) {
+                                        return '₹' + value + 'Cr';
+                                    }
+                                }
+                            },
+                            x: {
+                                grid: {
+                                    display: false
+                                }
+                            }
+                        }
+                    }
+                });
+
+                // Source Chart - Right Side
+                const sourceCtx = document.getElementById('sourceChart').getContext('2d');
+                new Chart(sourceCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Website', 'Referral', 'Social', 'Email', 'Self'],
+                        datasets: [{
+                            data: [35, 28, 20, 12, 5],
+                            backgroundColor: [
+                                '#6f42c1',
+                                '#0d6efd',
+                                '#20c997',
+                                '#fd7e14',
+                                '#dc3545'
+                            ],
+                            borderWidth: 0
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'right',
+                                labels: {
+                                    boxWidth: 10,
+                                    padding: 10,
+                                    font: {
+                                        size: 10
+                                    }
+                                }
+                            }
+                        },
+                        cutout: '70%'
+                    }
+                });
+
+                // Handle view button clicks
+                document.querySelectorAll('.view-lead-btn').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const leadId = this.getAttribute('data-lead-id');
+                        window.location.href = `/Lead/LeadView/${leadId}`;
+                    });
+                });
+            });
+        </script>
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

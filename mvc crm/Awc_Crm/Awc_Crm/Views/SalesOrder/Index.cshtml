@@ -1,0 +1,1394 @@
+﻿@{
+    ViewData["Title"] = "Sales Orders";
+    Layout = "_Layout";
+}
+
+<div class="container-fluid">
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="mb-1">Sales Orders</h2>
+            <p class="text-muted mb-0">Manage orders generated from successfully closed negotiations</p>
+        </div>
+        <div>
+           @*  <div class="btn-group" role="group">
+                <button class="btn btn-outline-secondary">
+                    <i class="fas fa-filter me-2"></i>Advanced Filter
+                </button>
+                <button class="btn btn-outline-secondary">
+                    <i class="fas fa-download me-2"></i>Export
+                </button>
+                <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                    <i class="fas fa-cog me-2"></i>More
+                </button>
+                <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="#"><i class="fas fa-sync-alt me-2"></i>Sync with ERP</a></li>
+                    <li><a class="dropdown-item" href="#"><i class="fas fa-file-import me-2"></i>Bulk Import</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item" href="#"><i class="fas fa-print me-2"></i>Print Settings</a></li>
+                </ul>
+            </div> *@
+            <button class="btn btn-success ms-2" data-bs-toggle="modal" data-bs-target="#createSalesOrderModal">
+                <i class="fas fa-plus-circle me-2"></i>Create Sales Order
+            </button>
+        </div>
+    </div>
+
+    <!-- CRM Workflow Progress Bar -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <h6 class="card-title mb-3">CRM Workflow Progress</h6>
+            <div class="progress-container">
+                <div class="progress-steps">
+                    <div class="step completed">
+                        <div class="step-circle">1</div>
+                        <div class="step-label">Lead</div>
+                    </div>
+                    <div class="step completed">
+                        <div class="step-circle">2</div>
+                        <div class="step-label">Opportunity</div>
+                    </div>
+                    <div class="step completed">
+                        <div class="step-circle">3</div>
+                        <div class="step-label">Qualification</div>
+                    </div>
+                    <div class="step completed">
+                        <div class="step-circle">4</div>
+                        <div class="step-label">Quotation</div>
+                    </div>
+                    <div class="step completed">
+                        <div class="step-circle">5</div>
+                        <div class="step-label">Negotiation</div>
+                    </div>
+                    <div class="step active">
+                        <div class="step-circle">6</div>
+                        <div class="step-label">Sales Order</div>
+                    </div>
+                    <div class="step">
+                        <div class="step-circle">7</div>
+                        <div class="step-label">Invoice</div>
+                    </div>
+                </div>
+                <div class="progress mt-2">
+                    <div class="progress-bar bg-success" style="width: 83%"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="row g-3 mb-4">
+        <div class="col-xl-2 col-md-4 col-sm-6">
+            <div class="card card-hover border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <h6 class="text-muted mb-1">Total Orders</h6>
+                            <h3 class="mb-0">142</h3>
+                        </div>
+                        <div class="bg-primary bg-opacity-10 p-2 rounded-circle">
+                            <i class="fas fa-file-invoice text-primary"></i>
+                        </div>
+                    </div>
+                    <div class="mt-2">
+                        <span class="text-success small">
+                            <i class="fas fa-arrow-up me-1"></i>12% this month
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-2 col-md-4 col-sm-6">
+            <div class="card card-hover border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <h6 class="text-muted mb-1">Order Value</h6>
+                            <h3 class="mb-0">₹142.8Cr</h3>
+                        </div>
+                        <div class="bg-success bg-opacity-10 p-2 rounded-circle">
+                            <i class="fas fa-rupee-sign text-success"></i>
+                        </div>
+                    </div>
+                    <div class="mt-2">
+                        <span class="text-success small">
+                            <i class="fas fa-arrow-up me-1"></i>₹18.3Cr increase
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-2 col-md-4 col-sm-6">
+            <div class="card card-hover border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <h6 class="text-muted mb-1">Avg. Order Size</h6>
+                            <h3 class="mb-0">₹1.05Cr</h3>
+                        </div>
+                        <div class="bg-info bg-opacity-10 p-2 rounded-circle">
+                            <i class="fas fa-chart-bar text-info"></i>
+                        </div>
+                    </div>
+                    <div class="mt-2">
+                        <span class="text-danger small">
+                            <i class="fas fa-arrow-down me-1"></i>5% decrease
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-2 col-md-4 col-sm-6">
+            <div class="card card-hover border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <h6 class="text-muted mb-1">Pending Approval</h6>
+                            <h3 class="mb-0">8</h3>
+                        </div>
+                        <div class="bg-warning bg-opacity-10 p-2 rounded-circle">
+                            <i class="fas fa-clock text-warning"></i>
+                        </div>
+                    </div>
+                    <div class="mt-2">
+                        <span class="text-warning small">
+                            <i class="fas fa-exclamation-circle me-1"></i>3 urgent
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-2 col-md-4 col-sm-6">
+            <div class="card card-hover border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <h6 class="text-muted mb-1">Conversion Rate</h6>
+                            <h3 class="mb-0">76%</h3>
+                        </div>
+                        <div class="bg-purple bg-opacity-10 p-2 rounded-circle">
+                            <i class="fas fa-percentage text-purple"></i>
+                        </div>
+                    </div>
+                    <div class="mt-2">
+                        <span class="text-success small">
+                            <i class="fas fa-arrow-up me-1"></i>4% increase
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-2 col-md-4 col-sm-6">
+            <div class="card card-hover border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <h6 class="text-muted mb-1">Avg. Cycle Time</h6>
+                            <h3 class="mb-0">18 days</h3>
+                        </div>
+                        <div class="bg-cyan bg-opacity-10 p-2 rounded-circle">
+                            <i class="fas fa-calendar-alt text-cyan"></i>
+                        </div>
+                    </div>
+                    <div class="mt-2">
+                        <span class="text-success small">
+                            <i class="fas fa-arrow-down me-1"></i>2 days faster
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Advanced Filters & Search -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <div class="row g-3">
+                <div class="col-md-2">
+                    <label class="form-label">Status</label>
+                    <select class="form-select">
+                        <option value="">All Status</option>
+                        <option value="draft">Draft</option>
+                        <option value="pending_approval">Pending Approval</option>
+                        <option value="approved">Approved</option>
+                        <option value="confirmed">Customer Confirmed</option>
+                        <option value="processing">In Progress</option>
+                        <option value="completed">Completed</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label">Priority</label>
+                    <select class="form-select">
+                        <option value="">All Priorities</option>
+                        <option value="high" class="text-danger">High</option>
+                        <option value="medium" class="text-warning">Medium</option>
+                        <option value="low" class="text-success">Low</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label">Date Range</label>
+                    <input type="date" class="form-control">
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label">To Date</label>
+                    <input type="date" class="form-control">
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label">Account Manager</label>
+                    <select class="form-select">
+                        <option value="">All</option>
+                        <option value="asmar">asmar asmar</option>
+                        <option value="jems">Jems Yadavn</option>
+                        <option value="prashant">prashant singh</option>
+                    </select>
+                </div>
+              @*   <div class="col-md-2">
+                    <label class="form-label">Search</label>
+                    <div class="input-group">
+                        <input type="text" class="form-control" placeholder="Order ID, Customer...">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div> *@
+            </div>
+        </div>
+    </div>
+
+    <!-- Sales Orders Table -->
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h5 class="card-title mb-0">Sales Orders</h5>
+                <div>
+                    <button class="btn btn-sm btn-outline-secondary me-2">
+                        <i class="fas fa-columns me-1"></i>Customize View
+                    </button>
+                    <button class="btn btn-sm btn-outline-secondary">
+                        <i class="fas fa-save me-1"></i>Save View
+                    </button>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-hover table-striped">
+                    <thead class="table-light">
+                        <tr>
+                            <th width="5%">
+                                <input type="checkbox" class="form-check-input" id="selectAll">
+                            </th>
+                            <th width="12%">Order ID</th>
+                            <th width="15%">Customer</th>
+                            <th width="12%">Negotiation Ref</th>
+                            <th width="10%">Order Value</th>
+                            <th width="8%">Status</th>
+                            <th width="10%">Created Date</th>
+                            <th width="10%">Delivery Date</th>
+                            <th width="8%">Priority</th>
+                            <th width="10%">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Order 1 -->
+                        <tr class="order-row" data-order-id="SO-2024-001">
+                            <td>
+                                <input type="checkbox" class="form-check-input order-checkbox">
+                            </td>
+                            <td>
+                                <div class="fw-bold">SO-2024-001</div>
+                                <small class="text-muted">Direct Order</small>
+                            </td>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <div class="customer-avatar me-2">
+                                        <i class="fas fa-building"></i>
+                                    </div>
+                                    <div>
+                                        <div class="fw-medium">TechCorp Enterprises</div>
+                                        <small class="text-muted">Customer ID: CUST-001</small>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <a href="#" class="text-decoration-none">
+                                    <i class="fas fa-link me-1"></i>NEG-2024-001
+                                </a>
+                                <div class="small text-muted">Closed: Jan 15</div>
+                            </td>
+                            <td>
+                                <div class="fw-bold text-success">₹8,200,000</div>
+                                <small class="text-muted">Negotiated: ₹8.5Cr</small>
+                            </td>
+                            <td>
+                                <span class="badge bg-success">
+                                    <i class="fas fa-check-circle me-1"></i>Approved
+                                </span>
+                            </td>
+                            <td>
+                                <div>Jan 16, 2024</div>
+                                <small class="text-muted">By: asmar asmar</small>
+                            </td>
+                            <td>
+                                <div>Feb 15, 2024</div>
+                                <small class="text-muted">30 days</small>
+                            </td>
+                            <td>
+                                <span class="badge bg-warning">Medium</span>
+                            </td>
+                            <td>
+                                <div class="btn-group btn-group-sm" role="group">
+                                    <button class="btn btn-outline-primary" title="View Details">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn btn-outline-success" title="Edit">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn btn-outline-info" title="Generate PDF">
+                                        <i class="fas fa-file-pdf"></i>
+                                    </button>
+                                    <div class="btn-group" role="group">
+                                        <button type="button" class="btn btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown">
+                                            <i class="fas fa-ellipsis-v"></i>
+                                        </button>
+                                        <ul class="dropdown-menu">
+                                            <li><a class="dropdown-item" href="#"><i class="fas fa-file-invoice me-2"></i>Send For Invoice</a></li>
+
+                                            <li><a class="dropdown-item" href="#"><i class="fas fa-copy me-2"></i>Duplicate Order</a></li>
+                                            <li><hr class="dropdown-divider"></li>
+                                            <li><a class="dropdown-item text-danger" href="#"><i class="fas fa-trash me-2"></i>Cancel Order</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <!-- Order 2 -->
+                        <tr class="order-row" data-order-id="SO-2024-002">
+                            <td>
+                                <input type="checkbox" class="form-check-input order-checkbox">
+                            </td>
+                            <td>
+                                <div class="fw-bold">SO-2024-002</div>
+                                <small class="text-muted">Project Order</small>
+                            </td>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <div class="customer-avatar bg-info text-white me-2">
+                                        <i class="fas fa-globe"></i>
+                                    </div>
+                                    <div>
+                                        <div class="fw-medium">Global Solutions Inc</div>
+                                        <small class="text-muted">Customer ID: CUST-002</small>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <a href="#" class="text-decoration-none">
+                                    <i class="fas fa-link me-1"></i>NEG-2024-002
+                                </a>
+                                <div class="small text-muted">Closed: Jan 18</div>
+                            </td>
+                            <td>
+                                <div class="fw-bold text-success">₹10,200,000</div>
+                                <small class="text-muted">Negotiated: ₹12Cr</small>
+                            </td>
+                            <td>
+                                <span class="badge bg-warning">
+                                    <i class="fas fa-clock me-1"></i>Pending Approval
+                                </span>
+                            </td>
+                            <td>
+                                <div>Jan 19, 2024</div>
+                                <small class="text-muted">By: Jems Yadav</small>
+                            </td>
+                            <td>
+                                <div>Mar 20, 2024</div>
+                                <small class="text-muted">60 days</small>
+                            </td>
+                            <td>
+                                <span class="badge bg-danger">High</span>
+                            </td>
+                            <td>
+                                <div class="btn-group btn-group-sm" role="group">
+                                    <button class="btn btn-outline-primary" title="View Details">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn btn-outline-success" title="Approve">
+                                        <i class="fas fa-check"></i>
+                                    </button>
+                                    <button class="btn btn-outline-warning" title="Request Changes">
+                                        <i class="fas fa-comment"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+
+                       
+
+                        <!-- Order 4 -->
+                        <tr class="order-row" data-order-id="SO-2024-004">
+                            <td>
+                                <input type="checkbox" class="form-check-input order-checkbox">
+                            </td>
+                            <td>
+                                <div class="fw-bold">SO-2024-004</div>
+                                <small class="text-muted">Annual Contract</small>
+                            </td>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <div class="customer-avatar bg-purple text-white me-2">
+                                        <i class="fas fa-digital-tachograph"></i>
+                                    </div>
+                                    <div>
+                                        <div class="fw-medium">Digital Co</div>
+                                        <small class="text-muted">Customer ID: CUST-004</small>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <a href="#" class="text-decoration-none">
+                                    <i class="fas fa-link me-1"></i>NEG-2024-004
+                                </a>
+                                <div class="small text-muted">Closed: Jan 22</div>
+                            </td>
+                            <td>
+                                <div class="fw-bold text-success">₹2,800,000</div>
+                                <small class="text-muted">Negotiated: ₹2.8Cr</small>
+                            </td>
+                            <td>
+                                <span class="badge bg-secondary">
+                                    <i class="fas fa-file me-1"></i>Draft
+                                </span>
+                            </td>
+                            <td>
+                                <div>Jan 23, 2024</div>
+                                <small class="text-muted">By: asmar asmar</small>
+                            </td>
+                            <td>
+                                <div>Feb 23, 2024</div>
+                                <small class="text-muted">30 days</small>
+                            </td>
+                            <td>
+                                <span class="badge bg-success">Low</span>
+                            </td>
+                            <td>
+                                <div class="btn-group btn-group-sm" role="group">
+                                    <button class="btn btn-outline-primary" title="View Details">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn btn-outline-warning" title="Submit for Approval">
+                                        <i class="fas fa-paper-plane"></i>
+                                    </button>
+                                    <button class="btn btn-outline-danger" title="Delete">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Table Footer -->
+            <div class="d-flex justify-content-between align-items-center mt-3">
+                <div class="text-muted small">
+                    Showing 4 of 142 orders
+                </div>
+                <nav aria-label="Page navigation">
+                    <ul class="pagination pagination-sm mb-0">
+                        <li class="page-item disabled">
+                            <a class="page-link" href="#" tabindex="-1">Previous</a>
+                        </li>
+                        <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                        <li class="page-item"><a class="page-link" href="#">2</a></li>
+                        <li class="page-item"><a class="page-link" href="#">3</a></li>
+                        <li class="page-item">
+                            <a class="page-link" href="#">Next</a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bulk Actions Panel -->
+    <div class="card shadow-sm mt-4" id="bulkActionsPanel" style="display: none;">
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <span id="selectedCount">0</span> orders selected
+                </div>
+                <div>
+                    <button class="btn btn-sm btn-outline-secondary me-2">
+                        <i class="fas fa-envelope me-1"></i>Email Selected
+                    </button>
+                    <button class="btn btn-sm btn-outline-secondary me-2">
+                        <i class="fas fa-file-pdf me-1"></i>Export Selected
+                    </button>
+                    <button class="btn btn-sm btn-danger">
+                        <i class="fas fa-trash me-1"></i>Delete Selected
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Create Sales Order Modal -->
+<div class="modal fade" id="createSalesOrderModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Create New Sales Order</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <!-- Search & Quick Filters -->
+            <div class="modal-header border-bottom">
+                <div class="w-100">
+                    <div class="row g-2">
+                        <!-- Search Box -->
+                        <div class="col-md-6">
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="fas fa-search"></i>
+                                </span>
+                                <input type="text" class="form-control" placeholder="Search by Customer, Negotiation ID..." id="negotiationSearch">
+                            </div>
+                        </div>
+
+                        <!-- Company Filter -->
+                        <div class="col-md-6">
+                            <select class="form-select" id="companyFilter">
+                                <option value="">All Companies</option>
+                                <option value="luminus">Luminus</option>
+                                <option value="indus">Indus</option>
+                                <option value="genpect">GenPect</option>
+                                <option value="techcorp">TechCorp Enterprises</option>
+                                <option value="global">Global Solutions Inc</option>
+                                <option value="innovate">Innovate Ltd</option>
+                            </select>
+                        </div>
+
+                        <!-- Quick Status Filters -->
+                        <div class="col-12 mt-2">
+                            <div class="d-flex flex-wrap gap-2">
+                                <button class="btn btn-sm btn-outline-primary active">All</button>
+                                <button class="btn btn-sm btn-outline-success">Completed</button>
+                                <button class="btn btn-sm btn-outline-warning">Pending Signoff</button>
+                                <button class="btn btn-sm btn-outline-info">Ready for SO</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-body">
+                <form id="salesOrderForm">
+                    <!-- Step 1: Select Negotiation -->
+                    <div class="mb-4">
+                        <h6 class="mb-3 text-primary">Step 1: Select Completed Negotiation</h6>
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th width="5%"></th>
+                                        <th>Negotiation ID</th>
+                                        <th>Customer</th>
+                                        <th>Final Amount</th>
+                                        <th>Negotiated On</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <input type="radio" name="negotiation" value="NEG-2024-001" class="form-check-input">
+                                        </td>
+                                        <td>NEG-2024-001</td>
+                                        <td>TechCorp Enterprises</td>
+                                        <td class="fw-bold">₹8,200,000</td>
+                                        <td>Jan 15, 2024</td>
+                                        <td><span class="badge bg-success">Completed</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <input type="radio" name="negotiation" value="NEG-2024-002" class="form-check-input">
+                                        </td>
+                                        <td>NEG-2024-002</td>
+                                        <td>Global Solutions Inc</td>
+                                        <td class="fw-bold">₹10,200,000</td>
+                                        <td>Jan 18, 2024</td>
+                                        <td><span class="badge bg-success">Completed</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <input type="radio" name="negotiation" value="NEG-2024-003" class="form-check-input">
+                                        </td>
+                                        <td>NEG-2024-003</td>
+                                        <td>Luminus Technologies</td>
+                                        <td class="fw-bold">₹5,500,000</td>
+                                        <td>Jan 20, 2024</td>
+                                        <td><span class="badge bg-warning">Pending Signoff</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <input type="radio" name="negotiation" value="NEG-2024-004" class="form-check-input">
+                                        </td>
+                                        <td>NEG-2024-004</td>
+                                        <td>Indus Manufacturing</td>
+                                        <td class="fw-bold">₹12,800,000</td>
+                                        <td>Jan 22, 2024</td>
+                                        <td><span class="badge bg-info">Ready for SO</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <input type="radio" name="negotiation" value="NEG-2024-005" class="form-check-input">
+                                        </td>
+                                        <td>NEG-2024-005</td>
+                                        <td>GenPect Solutions</td>
+                                        <td class="fw-bold">₹7,300,000</td>
+                                        <td>Jan 25, 2024</td>
+                                        <td><span class="badge bg-success">Completed</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Bill To & Delivery To Section -->
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <h6 class="mb-3 text-primary">
+                                <i class="fas fa-building me-2"></i>Bill To
+                            </h6>
+                            <div class="card border">
+                                <div class="card-body">
+                                    <div class="mb-2">
+                                        <small class="text-muted d-block">Company Name</small>
+                                        <span id="billToCompany">-</span>
+                                    </div>
+                                    <div class="mb-2">
+                                        <small class="text-muted d-block">Address</small>
+                                        <span id="billToAddress">-</span>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-6">
+                                            <small class="text-muted d-block">GSTIN</small>
+                                            <span id="billToGST">-</span>
+                                        </div>
+                                        <div class="col-6">
+                                            <small class="text-muted d-block">PAN</small>
+                                            <span id="billToPAN">-</span>
+                                        </div>
+                                    </div>
+                                    <div class="row mt-2">
+                                        <div class="col-6">
+                                            <small class="text-muted d-block">Contact Person</small>
+                                            <span id="billToContact">-</span>
+                                        </div>
+                                        <div class="col-6">
+                                            <small class="text-muted d-block">Phone</small>
+                                            <span id="billToPhone">-</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <h6 class="mb-3 text-primary">
+                                <i class="fas fa-truck me-2"></i>Delivery To
+                            </h6>
+                            <div class="card border">
+                                <div class="card-body">
+                                    <div class="form-check mb-3">
+                                        <input class="form-check-input" type="checkbox" id="sameAsBilling">
+                                        <label class="form-check-label" for="sameAsBilling">
+                                            Same as Billing Address
+                                        </label>
+                                    </div>
+
+                                    <div class="mb-2">
+                                        <small class="text-muted d-block">Delivery Address</small>
+                                        <textarea class="form-control" rows="2" id="deliveryAddress" placeholder="Enter delivery address"></textarea>
+                                    </div>
+                                    <div class="mb-2">
+                                        <small class="text-muted d-block">Contact Person</small>
+                                        <input type="text" class="form-control" id="deliveryContact" placeholder="Contact person name">
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-6">
+                                            <small class="text-muted d-block">Phone</small>
+                                            <input type="text" class="form-control" id="deliveryPhone" placeholder="Phone number">
+                                        </div>
+                                        <div class="col-6">
+                                            <small class="text-muted d-block">Delivery Date</small>
+                                            <input type="date" class="form-control" id="deliveryDate">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Order Details -->
+                    <div class="mb-4">
+                        <h6 class="mb-3 text-primary">Step 2: Order Configuration</h6>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Order Type *</label>
+                                <select class="form-select" required>
+                                    <option value="">Select Type</option>
+                                    <option value="direct">Direct Order</option>
+                                    <option value="project">Project Order</option>
+                                    <option value="service">Service Order</option>
+                                    <option value="contract">Annual Contract</option>
+                                    <option value="subscription">Subscription</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Priority *</label>
+                                <select class="form-select" required>
+                                    <option value="high">High</option>
+                                    <option value="medium" selected>Medium</option>
+                                    <option value="low">Low</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Order Date *</label>
+                                <input type="date" class="form-control" value="@DateTime.Now.ToString("yyyy-MM-dd")" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Expected Delivery Date *</label>
+                                <input type="date" class="form-control" value="@DateTime.Now.AddDays(30).ToString("yyyy-MM-dd")" required>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Payment Terms *</label>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <select class="form-select mb-2" required>
+                                        <option value="net30" selected>Net 30 Days</option>
+                                        <option value="net15">Net 15 Days</option>
+                                        <option value="net45">Net 45 Days</option>
+                                        <option value="net60">Net 60 Days</option>
+                                        <option value="custom">Custom</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <input type="text" class="form-control" placeholder="Additional terms (optional)">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Special Instructions</label>
+                            <textarea class="form-control" rows="3" placeholder="Any special requirements or instructions"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Terms & Conditions -->
+                    <div class="mb-4">
+                        <h6 class="mb-3 text-primary">Step 3: Terms & Conditions</h6>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" id="termsStandard">
+                            <label class="form-check-label" for="termsStandard">
+                                Apply Standard Terms & Conditions
+                            </label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" id="termsConfidentiality">
+                            <label class="form-check-label" for="termsConfidentiality">
+                                Include Confidentiality Agreement
+                            </label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" id="termsWarranty">
+                            <label class="form-check-label" for="termsWarranty">
+                                1-Year Warranty
+                            </label>
+                        </div>
+                        <div class="mt-3">
+                            <label class="form-label">Custom Terms (if any)</label>
+                            <textarea class="form-control" rows="3" placeholder="Add any custom terms here"></textarea>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" id="saveAsDraftBtn">Save as Draft</button>
+                <button type="button" class="btn btn-success" id="submitForApprovalBtn">Submit for Approval</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .modal-header.border-bottom {
+        border-bottom: 2px solid #dee2e6 !important;
+        padding-bottom: 1rem !important;
+    }
+
+    .card.border {
+        border: 1px solid #dee2e6;
+        border-radius: 8px;
+    }
+
+        .card.border:hover {
+            border-color: #0d6efd;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+    #negotiationSearch:focus {
+        border-color: #0d6efd;
+        box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+    }
+
+    .table-hover tbody tr:hover {
+        background-color: rgba(13, 110, 253, 0.05);
+        cursor: pointer;
+    }
+</style>
+
+<script>
+    // Company data for auto-fill
+    const companyData = {
+        'NEG-2024-001': {
+            company: 'TechCorp Enterprises',
+            address: 'Bombay House, 24 Homi Mody Street, Fort, Mumbai, Maharashtra 400001',
+            gstin: '27AAACT2729Q1Z5',
+            pan: 'AAACT2729Q',
+            contact: 'Rahul Sharma',
+            phone: '+91 9876543210'
+        },
+        'NEG-2024-002': {
+            company: 'Global Solutions Inc',
+            address: 'Global Towers, Bandra Kurla Complex, Mumbai, Maharashtra 400051',
+            gstin: '27AABCU9603R1Z2',
+            pan: 'AABCU9603R',
+            contact: 'Priya Patel',
+            phone: '+91 9876543211'
+        },
+        'NEG-2024-003': {
+            company: 'Luminus Technologies',
+            address: 'Luminus House, Sector 18, Gurugram, Haryana 122015',
+            gstin: '06AABCL5333C1Z4',
+            pan: 'AABCL5333C',
+            contact: 'Amit Verma',
+            phone: '+91 9876543212'
+        },
+        'NEG-2024-004': {
+            company: 'Indus Manufacturing',
+            address: 'Industrial Area, Phase 2, Chandigarh Road, Ludhiana, Punjab 141003',
+            gstin: '03AABCD1234M1Z5',
+            pan: 'AABCD1234M',
+            contact: 'Rajesh Kumar',
+            phone: '+91 9876543213'
+        },
+        'NEG-2024-005': {
+            company: 'GenPect Solutions',
+            address: 'GenPect Tower, Rajendra Place, New Delhi 110008',
+            gstin: '07AABFG6789N1Z6',
+            pan: 'AABFG6789N',
+            contact: 'Neha Gupta',
+            phone: '+91 9876543214'
+        }
+    };
+
+    // Negotiation search and filter
+    document.getElementById('negotiationSearch').addEventListener('input', function(e) {
+        const searchTerm = e.target.value.toLowerCase();
+        const rows = document.querySelectorAll('#salesOrderForm tbody tr');
+
+        rows.forEach(row => {
+            const negotiationId = row.cells[1].textContent.toLowerCase();
+            const customer = row.cells[2].textContent.toLowerCase();
+            const text = negotiationId + ' ' + customer;
+            row.style.display = text.includes(searchTerm) ? '' : 'none';
+        });
+    });
+
+    // Company filter
+    document.getElementById('companyFilter').addEventListener('change', function(e) {
+        const company = e.target.value;
+        const rows = document.querySelectorAll('#salesOrderForm tbody tr');
+
+        rows.forEach(row => {
+            if (!company) {
+                row.style.display = '';
+                return;
+            }
+
+            const customerCell = row.cells[2].textContent.toLowerCase();
+            row.style.display = customerCell.includes(company) ? '' : 'none';
+        });
+    });
+
+    // Quick status filter buttons
+    document.querySelectorAll('.modal-header .btn-outline-primary, .modal-header .btn-outline-success, .modal-header .btn-outline-warning, .modal-header .btn-outline-info').forEach(btn => {
+        btn.addEventListener('click', function() {
+            // Remove active class from all
+            this.parentElement.querySelectorAll('.btn').forEach(b => {
+                b.classList.remove('active');
+            });
+            // Add active to clicked
+            this.classList.add('active');
+
+            // Filter logic based on status
+            const status = this.textContent.trim().toLowerCase();
+            const rows = document.querySelectorAll('#salesOrderForm tbody tr');
+
+            rows.forEach(row => {
+                if (status === 'all') {
+                    row.style.display = '';
+                    return;
+                }
+
+                const statusCell = row.cells[5].querySelector('.badge').textContent.toLowerCase();
+                row.style.display = statusCell.includes(status) ? '' : 'none';
+            });
+        });
+    });
+
+    // When negotiation is selected, auto-fill Bill To details
+    document.querySelectorAll('input[name="negotiation"]').forEach(radio => {
+        radio.addEventListener('change', function() {
+            const data = companyData[this.value];
+            if (data) {
+                // Fill Bill To details
+                document.getElementById('billToCompany').textContent = data.company;
+                document.getElementById('billToAddress').textContent = data.address;
+                document.getElementById('billToGST').textContent = data.gstin;
+                document.getElementById('billToPAN').textContent = data.pan;
+                document.getElementById('billToContact').textContent = data.contact;
+                document.getElementById('billToPhone').textContent = data.phone;
+
+                // Auto-fill delivery address if same as billing
+                if (document.getElementById('sameAsBilling').checked) {
+                    document.getElementById('deliveryAddress').value = data.address;
+                    document.getElementById('deliveryContact').value = data.contact;
+                    document.getElementById('deliveryPhone').value = data.phone;
+                }
+
+                // Highlight selected row
+                document.querySelectorAll('#salesOrderForm tbody tr').forEach(row => {
+                    row.classList.remove('table-primary');
+                });
+                this.closest('tr').classList.add('table-primary');
+            }
+        });
+    });
+
+    // Same as billing checkbox
+    document.getElementById('sameAsBilling').addEventListener('change', function() {
+        if (this.checked) {
+            const billAddress = document.getElementById('billToAddress').textContent;
+            const billContact = document.getElementById('billToContact').textContent;
+            const billPhone = document.getElementById('billToPhone').textContent;
+
+            document.getElementById('deliveryAddress').value = billAddress;
+            document.getElementById('deliveryContact').value = billContact;
+            document.getElementById('deliveryPhone').value = billPhone;
+        } else {
+            document.getElementById('deliveryAddress').value = '';
+            document.getElementById('deliveryContact').value = '';
+            document.getElementById('deliveryPhone').value = '';
+        }
+    });
+
+    // Row click to select radio
+    document.querySelectorAll('#salesOrderForm tbody tr').forEach(row => {
+        row.addEventListener('click', function(e) {
+            if (e.target.type !== 'radio') {
+                const radio = this.querySelector('input[type="radio"]');
+                if (radio) {
+                    radio.checked = true;
+                    radio.dispatchEvent(new Event('change'));
+                }
+            }
+        });
+    });
+
+    // Set default delivery date (7 days from now)
+    const today = new Date();
+    const nextWeek = new Date(today.getTime() + 7 * 24 * 60 * 60 * 1000);
+    document.getElementById('deliveryDate').value = nextWeek.toISOString().split('T')[0];
+
+    // Save as Draft button
+    document.getElementById('saveAsDraftBtn').addEventListener('click', function() {
+        if (validateForm()) {
+            alert('Sales Order saved as draft successfully!');
+            // In real app: Submit form data to server
+        }
+    });
+
+    // Submit for Approval button
+    document.getElementById('submitForApprovalBtn').addEventListener('click', function() {
+        if (validateForm()) {
+            alert('Sales Order submitted for approval!');
+            // In real app: Submit form data to server for approval workflow
+        }
+    });
+
+    // Form validation
+    function validateForm() {
+        const selectedNegotiation = document.querySelector('input[name="negotiation"]:checked');
+        if (!selectedNegotiation) {
+            alert('Please select a negotiation');
+            return false;
+        }
+
+        const orderType = document.querySelector('select').value;
+        if (!orderType) {
+            alert('Please select Order Type');
+            return false;
+        }
+
+        // Additional validations can be added here
+
+        return true;
+    }
+</script>
+
+<!-- Order Details Modal -->
+<div class="modal fade" id="orderDetailsModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Sales Order Details - <span id="modalOrderId"></span></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <!-- Order details content will be loaded dynamically -->
+                <div class="text-center py-5">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <p class="mt-3">Loading order details...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Custom Styles */
+    .card-hover:hover {
+        transform: translateY(-2px);
+        transition: transform 0.2s;
+        box-shadow: 0 .5rem 1rem rgba(0,0,0,.15) !important;
+    }
+
+    .progress-steps {
+        display: flex;
+        justify-content: space-between;
+        position: relative;
+    }
+
+    .step {
+        text-align: center;
+        position: relative;
+        z-index: 1;
+    }
+
+    .step-circle {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: #e9ecef;
+        color: #6c757d;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 8px;
+        font-weight: bold;
+    }
+
+    .step.completed .step-circle {
+        background: #198754;
+        color: white;
+    }
+
+    .step.active .step-circle {
+        background: #0d6efd;
+        color: white;
+        animation: pulse 2s infinite;
+    }
+
+    .step-label {
+        font-size: 0.875rem;
+        color: #6c757d;
+    }
+
+    .step.completed .step-label {
+        color: #198754;
+        font-weight: 500;
+    }
+
+    .step.active .step-label {
+        color: #0d6efd;
+        font-weight: bold;
+    }
+
+    .customer-avatar {
+        width: 36px;
+        height: 36px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #e9ecef;
+        color: #6c757d;
+    }
+
+    .table th {
+        font-weight: 600;
+        font-size: 0.875rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .table td {
+        vertical-align: middle;
+    }
+
+    .order-row:hover {
+        background-color: rgba(13, 110, 253, 0.05) !important;
+    }
+
+    .badge {
+        padding: 0.35em 0.65em;
+        font-size: 0.75em;
+        font-weight: 500;
+    }
+
+    .bg-purple {
+        background-color: #6f42c1 !important;
+    }
+
+    .bg-cyan {
+        background-color: #0dcaf0 !important;
+    }
+
+  
+
+    /* Checkbox styling */
+    .form-check-input:checked {
+        background-color: #0d6efd;
+        border-color: #0d6efd;
+    }
+
+    /* Pagination styling */
+    .pagination .page-item.active .page-link {
+        background-color: #0d6efd;
+        border-color: #0d6efd;
+    }
+
+    .pagination .page-link {
+        color: #495057;
+    }
+
+        .pagination .page-link:hover {
+            color: #0d6efd;
+        }
+</style>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Bulk selection functionality
+            const selectAllCheckbox = document.getElementById('selectAll');
+            const orderCheckboxes = document.querySelectorAll('.order-checkbox');
+            const bulkActionsPanel = document.getElementById('bulkActionsPanel');
+            const selectedCount = document.getElementById('selectedCount');
+
+            selectAllCheckbox.addEventListener('change', function() {
+                const isChecked = this.checked;
+                orderCheckboxes.forEach(checkbox => {
+                    checkbox.checked = isChecked;
+                });
+                updateBulkActionsPanel();
+            });
+
+            orderCheckboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', updateBulkActionsPanel);
+            });
+
+            function updateBulkActionsPanel() {
+                const checkedCount = document.querySelectorAll('.order-checkbox:checked').length;
+                selectedCount.textContent = checkedCount;
+
+                if (checkedCount > 0) {
+                    bulkActionsPanel.style.display = 'block';
+                } else {
+                    bulkActionsPanel.style.display = 'none';
+                }
+
+                // Update "Select All" checkbox state
+                selectAllCheckbox.checked = checkedCount === orderCheckboxes.length && checkedCount > 0;
+                selectAllCheckbox.indeterminate = checkedCount > 0 && checkedCount < orderCheckboxes.length;
+            }
+
+            // Order row click for details
+            document.querySelectorAll('.order-row').forEach(row => {
+                row.addEventListener('click', function(e) {
+                    // Don't trigger if clicking on checkbox or button
+                    if (!e.target.closest('input[type="checkbox"]') && !e.target.closest('button')) {
+                        const orderId = this.getAttribute('data-order-id');
+                        openOrderDetails(orderId);
+                    }
+                });
+            });
+
+            // View details button
+            document.querySelectorAll('.btn-outline-primary[title="View Details"]').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const orderId = this.closest('.order-row').getAttribute('data-order-id');
+                    openOrderDetails(orderId);
+                });
+            });
+
+            function openOrderDetails(orderId) {
+                document.getElementById('modalOrderId').textContent = orderId;
+                const modal = new bootstrap.Modal(document.getElementById('orderDetailsModal'));
+                modal.show();
+
+                // Simulate loading order details
+                setTimeout(() => {
+                    const modalBody = document.querySelector('#orderDetailsModal .modal-body');
+                    modalBody.innerHTML = `
+                        <div class="row">
+                            <div class="col-md-8">
+                                <div class="card mb-4">
+                                    <div class="card-header">
+                                        <h6 class="mb-0">Order Information</h6>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="row mb-3">
+                                            <div class="col-md-4"><strong>Order ID:</strong></div>
+                                            <div class="col-md-8">${orderId}</div>
+                                        </div>
+                                        <div class="row mb-3">
+                                            <div class="col-md-4"><strong>Customer:</strong></div>
+                                            <div class="col-md-8">TechCorp Enterprises</div>
+                                        </div>
+                                        <div class="row mb-3">
+                                            <div class="col-md-4"><strong>Order Value:</strong></div>
+                                            <div class="col-md-8 text-success fw-bold">₹8,200,000</div>
+                                        </div>
+                                        <div class="row mb-3">
+                                            <div class="col-md-4"><strong>Status:</strong></div>
+                                            <div class="col-md-8"><span class="badge bg-success">Approved</span></div>
+                                        </div>
+                                        <div class="row mb-3">
+                                            <div class="col-md-4"><strong>Created Date:</strong></div>
+                                            <div class="col-md-8">Jan 16, 2024</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h6 class="mb-0">Quick Actions</h6>
+                                    </div>
+                                    <div class="card-body">
+                                        <button class="btn btn-primary w-100 mb-2">
+                                            <i class="fas fa-file-invoice me-2"></i>Generate Invoice
+                                        </button>
+                                        <button class="btn btn-success w-100 mb-2">
+                                            <i class="fas fa-shipping-fast me-2"></i>Update Delivery
+                                        </button>
+                                       
+                                        <button class="btn btn-warning w-100 mb-2">
+                                            <i class="fas fa-comments me-2"></i>Contact Customer
+                                        </button>
+
+                                         <button class="btn btn-info w-100 mb-2">
+                                            <i class="fas fa-shipping-fast me-2"></i>Opportunity Details
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }, 500);
+            }
+
+            // Create Sales Order Modal Actions
+            document.getElementById('saveAsDraftBtn').addEventListener('click', function() {
+                if (validateSalesOrderForm()) {
+                    showToast('Success', 'Sales Order saved as draft successfully', 'success');
+                    bootstrap.Modal.getInstance(document.getElementById('createSalesOrderModal')).hide();
+                }
+            });
+
+            document.getElementById('submitForApprovalBtn').addEventListener('click', function() {
+                if (validateSalesOrderForm()) {
+                    showToast('Success', 'Sales Order submitted for approval', 'success');
+                    bootstrap.Modal.getInstance(document.getElementById('createSalesOrderModal')).hide();
+                }
+            });
+
+            function validateSalesOrderForm() {
+                const negotiation = document.querySelector('input[name="negotiation"]:checked');
+                if (!negotiation) {
+                    showToast('Error', 'Please select a negotiation', 'danger');
+                    return false;
+                }
+                return true;
+            }
+
+            // Toast notification function
+            function showToast(title, message, type) {
+                const toastId = 'toast-' + Date.now();
+                const toastHtml = `
+                    <div id="${toastId}" class="toast align-items-center text-bg-${type} border-0" role="alert" aria-live="assertive" aria-atomic="true">
+                        <div class="d-flex">
+                            <div class="toast-body">
+                                <strong>${title}</strong>: ${message}
+                            </div>
+                            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                        </div>
+                    </div>
+                `;
+
+                let toastContainer = document.querySelector('.toast-container');
+                if (!toastContainer) {
+                    toastContainer = document.createElement('div');
+                    toastContainer.className = 'toast-container position-fixed bottom-0 end-0 p-3';
+                    document.body.appendChild(toastContainer);
+                }
+
+                toastContainer.insertAdjacentHTML('beforeend', toastHtml);
+
+                const toastElement = document.getElementById(toastId);
+                const toast = new bootstrap.Toast(toastElement, { delay: 3000 });
+                toast.show();
+
+                toastElement.addEventListener('hidden.bs.toast', function() {
+                    this.remove();
+                });
+            }
+
+            // Initialize tooltips
+            const tooltipTriggerList = [].slice.call(document.querySelectorAll('[title]'));
+            const tooltipList = tooltipTriggerList.map(function(tooltipTriggerEl) {
+                return new bootstrap.Tooltip(tooltipTriggerEl);
+            });
+        });
+    </script>
+}

@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36705.20 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Awc_Crm_Api", "Awc_Crm_Api\Awc_Crm_Api.csproj", "{D3FA7A6E-52FB-475B-A748-00FF880ED580}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{D3FA7A6E-52FB-475B-A748-00FF880ED580}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D3FA7A6E-52FB-475B-A748-00FF880ED580}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D3FA7A6E-52FB-475B-A748-00FF880ED580}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D3FA7A6E-52FB-475B-A748-00FF880ED580}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {80D31B5E-5E82-4D59-A54A-09DB115DDB08}
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,771 @@
+@using Newtonsoft.Json
+@{
+    ViewData["Title"] = "Add New Lead / Opportunity";
+}
+@model List<Awc_Crm.Models.ProductMasterDto>
+
+<style>
+    /* Custom style for mandatory labels if not already defined */
+    .form-label.required:after {
+        content: " *";
+        color: red;
+    }
+
+    /* Selected state for opportunity status cards */
+    .btn-check:checked + .btn-status {
+        background-color: #0d6efd !important; /* Dark blue / Primary */
+        color: white !important;
+        border-color: #0a58ca !important;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        transform: translateY(-2px);
+    }
+    
+    .btn-check:checked + .btn-status .status-label,
+    .btn-check:checked + .btn-status .text-muted {
+        color: white !important;
+    }
+    
+    .btn-check:checked + .btn-status .status-icon i {
+        color: white !important;
+    }
+
+    .btn-status {
+        transition: all 0.2s ease-in-out;
+    }
+</style>
+
+<div class="container-fluid py-4">
+    <!-- Header with Back Button -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="mb-1">
+                <i class="fas fa-plus-circle text-primary me-2"></i>Add New Lead / Opportunity
+            </h2>
+            <p class="text-muted mb-0">Complete all sections below to create a new lead record</p>
+        </div>
+        <div class="d-flex gap-2">
+            <a href="/Lead" class="btn btn-outline-secondary">
+                <i class="fas fa-arrow-left me-2"></i>Back to Leads
+            </a>
+            <button type="button" class="btn btn-primary" onclick="submitLeadForm()">
+                <i class="fas fa-save me-2"></i>Save Lead
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Form Container -->
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-4">
+            <form id="addLeadForm" method="post" asp-action="AddNewLeadToDb" enctype="multipart/form-data">
+                @Html.AntiForgeryToken()
+
+                <div class="row g-0">
+                    <!-- Left Column - Company & Project Details -->
+                    <div class="col-lg-6 pe-lg-4 border-end">
+                        <div class="pe-3">
+                            <!-- COMPANY DETAILS -->
+                            <div class="mb-5">
+                                <h5 class="section-title mb-4">
+                                    <i class="fas fa-building text-primary me-2"></i>Company Details
+                                </h5>
+                                <div class="row g-3">
+                                    <div class="col-12">
+                                        <div class="form-group">
+                                            <label class="form-label fw-semibold required">Company Name</label>
+                                            <input type="text" class="form-control" name="companyName" placeholder="Enter company name" required>
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="form-group">
+                                            <label class="form-label fw-semibold required">Industry</label>
+                                            <select class="form-select" name="industry" required>
+                                                <option value="">Select Industry</option>
+                                                @if (ViewBag.Industries != null)
+                                                {
+                                                    foreach (var industry in ViewBag.Industries)
+                                                    {
+                                                        <option value="@industry.IndustryId">
+                                                            @industry.industryType
+                                                        </option>
+                                                    }
+                                                }
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- PROJECT DETAILS -->
+                            <div class="mb-5">
+                                <h5 class="section-title mb-4">
+                                    <i class="fas fa-project-diagram text-primary me-2"></i>Project Details
+                                </h5>
+                                <div class="row g-3">
+                                    <div class="col-12">
+                                        <div class="form-group">
+                                            <label class="form-label fw-semibold required">Project Name</label>
+                                            <input type="text" class="form-control" name="projectName" placeholder="Enter project name" required>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="form-label fw-semibold required">Type</label>
+                                            <select class="form-select" name="ServiceTypeId" required>
+                                                <option value="">Select Type</option>
+                                                @if (ViewBag.Types != null)
+                                                {
+                                                    foreach (var item in ViewBag.Types)
+                                                    {
+                                                        <option value="@item.Id">@item.TypeName</option>
+                                                    }
+                                                }
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="form-label fw-semibold required">Project Type</label>
+                                            <select class="form-select" id="projectType" name="ServiceCategoryId" required>
+                                                <option value="">Select Project Type</option>
+                                                @if (ViewBag.ProjectType != null)
+                                                {
+                                                    foreach (var item in ViewBag.ProjectType)
+                                                    {
+                                                        if (item.Active)
+                                                        {
+                                                            <option value="@item.Id">@item.ProjectTypeName</option>
+                                                        }
+                                                    }
+                                                }
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- PRODUCT DETAILS -->
+                            <div class="mb-5">
+                                <h5 class="section-title mb-4">
+                                    <i class="fas fa-boxes text-primary me-2"></i>Product Details
+                                </h5>
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="form-label fw-semibold required">Product Involved</label>
+                                            <select class="form-select" id="ProductInvolved" name="mainProduct" required onchange="updateSubProducts()">
+                                                <option value="">Select Product</option>
+                                                @if (ViewBag.Products != null)
+                                                {
+                                                    foreach (var product in ViewBag.Products)
+                                                    {
+                                                        <option value="@product.ProductId">@product.ProductName</option>
+                                                    }
+                                                }
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="form-label fw-semibold">Sub Product</label>
+                                            <select class="form-select" id="subProduct" name="subProduct">
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- CATEGORY & SOURCE -->
+                            <div class="mb-5">
+                                <div class="row g-3">
+                                    <div class="col-md-5">
+                                        <div class="form-group">
+                                            <label class="form-label fw-semibold required">Lead Source</label>
+                                            <select class="form-select" name="leadSource" required>
+                                                <option value="">Select Source</option>
+                                                @if (ViewBag.Leadsourcedata != null)
+                                                {
+                                                    foreach (var ls in ViewBag.Leadsourcedata)
+                                                    {
+                                                        <option value="@ls.LS_ID">@ls.LEADSOURSE</option>
+                                                    }
+                                                }
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-5">
+                                        <div class="form-group">
+                                            <label class="form-label fw-semibold">Technical Person AWC</label>
+                                            <select class="form-select" name="technicalPerson">
+                                                <option value="">Select Technical Person</option>
+                                                @if (ViewBag.TechPersonAWcName != null)
+                                                {
+                                                    foreach (var techPerson in ViewBag.TechPersonAWcName)
+                                                    {
+                                                        <option value="@techPerson.TechpId">@techPerson.TechpersonName</option>
+                                                    }
+                                                }
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <!-- CLOSER DATE & BANT REQUIRED -->
+                            <div class="mb-5">
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <h5 class="section-title mb-4">
+                                            <i class="fas fa-calendar-alt text-primary me-2"></i>Closer Date/Month
+                                        </h5>
+
+                                        <div class="form-group">
+                                            <input type="date" class="form-control" name="ExpectedCloserDate">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h5 class="section-title mb-4">
+                                            <i class="fas fa-check-circle text-primary me-2 required"></i>BANT Required
+                                        </h5>
+                                        <div class="form-group">
+                                            <div class="d-flex gap-4">
+                                                <div class="form-check">
+                                                    <input type="radio" class="form-check-input" name="BANTRequired" value="true" id="bantYes" required>
+                                                    <label class="form-check-label fw-semibold" for="bantYes">
+                                                        <i class="fas fa-check-circle text-success me-1"></i>Yes
+                                                    </label>
+                                                </div>
+                                                <div class="form-check">
+                                                    <input type="radio" class="form-check-input" name="BANTRequired" value="false" id="bantNo" required>
+                                                    <label class="form-check-label fw-semibold" for="bantNo">
+                                                        <i class="fas fa-times-circle text-danger me-1"></i>No
+                                                    </label>
+                                                </div>
+                                            </div>
+                                            
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Upload Document -->
+                            <div class="mb-5">
+                                <h5 class="section-title mb-4">
+                                    <i class="fas fa-file-upload text-primary me-2"></i>Upload SOW/BRD
+                                </h5>
+                                <div class="form-group">
+                                    <div class="upload-container">
+                                        <div class="upload-area" id="uploadArea">
+                                            <input type="file" class="form-control d-none" id="SOWBRDDocUrl" name="SOWBRDDocUrl" accept=".pdf,.doc,.docx,.txt" />
+                                            <button type="button" class="btn btn-outline-primary w-100" id="uploadButton">
+                                                <i class="fas fa-cloud-upload-alt me-2"></i>Choose File
+                                            </button>
+                                            <div id="filePreviewContainer" class="mt-2" style="display: none;">
+                                                <div class="d-flex align-items-center p-2 border rounded bg-light">
+                                                    <i class="fas fa-file-alt text-primary me-2"></i>
+                                                    <span id="fileNameDisplay" class="flex-grow-1 text-truncate small fw-semibold"></span>
+                                                    <button type="button" class="btn btn-sm text-danger" id="removeFileBtn" title="Remove file">
+                                                        <i class="fas fa-times-circle fa-lg"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            <small class="text-muted d-block mt-1">Supported formats: PDF, DOC, DOCX, TXT (Max 5MB)</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                       
+                            <!-- REMARKS -->
+                            <div>
+                                <h5 class="section-title mb-4">
+                                    <i class="fas fa-comment-dots text-primary me-2"></i>Remarks
+                                </h5>
+                                <div class="form-group">
+                                    <textarea class="form-control" name="remarks" rows="3" placeholder="Enter any additional remarks or notes..."></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column - Customer Contact & Opportunity Details -->
+                    <div class="col-lg-6 ps-lg-4">
+                        <div class="ps-3">
+                            <!-- CUSTOMER CONTACT DETAILS -->
+                            <div class="mb-5">
+                                <h5 class="section-title mb-4">
+                                    <i class="fas fa-users text-primary me-2"></i>Customer Contact Details
+                                </h5>
+                                <div class="row g-3">
+                                    <div class="col-12">
+                                        <div class="form-group">
+                                            <label class="form-label fw-semibold required">Contact Person</label>
+                                            <input type="text" class="form-control" name="contactName" placeholder="Enter contact person name" required>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="form-label fw-semibold">Email Address</label>
+                                            <input type="email" class="form-control" name="contactEmail" placeholder="Enter email address">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="form-label fw-semibold required">Phone Number</label>
+                                            <input type="tel" class="form-control" name="contactPhone" placeholder="Enter phone number" required>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- OPPORTUNITY SIZE -->
+                            <div class="mb-5">
+                                <h5 class="section-title mb-4">
+                                    <i class="fas fa-chart-line text-primary me-2"></i>Opportunity Size
+                                </h5>
+                                <div class="row g-3 mb-4">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="form-label fw-semibold required">Unit Price (₹)</label>
+                                            <div class="input-group">
+                                                <span class="input-group-text bg-light">₹</span>
+                                                <input type="number" class="form-control" name="unitPrice" value="" required>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="form-label fw-semibold required">Quantity</label>
+                                            <input type="number" class="form-control" name="quantity" value="" required>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6" id="durationContainer">
+                                        <div class="form-group">
+                                            <label class="form-label fw-semibold required">Duration</label>
+                                            <input type="number" class="form-control" name="duration" value="">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Total Amount Display -->
+                                <div class="alert alert-info bg-light border-info">
+                                    <div class="d-flex align-items-center">
+                                        <div class="flex-grow-1">
+                                            <small class="text-muted d-block mb-1">TOTAL OPPORTUNITY VALUE</small>
+                                            <h4 class="text-info fw-bold mb-0" id="opportunityAmount">₹</h4>
+                                        </div>
+                                        <div class="flex-shrink-0">
+                                            <i class="fas fa-calculator fa-2x text-info opacity-50"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- OPPORTUNITY STATUS -->
+                            <div class="mb-5">
+                                <h5 class="section-title mb-4"> <i class="fas fa-thermometer-half text-primary me-2"></i>Opportunity Status </h5>
+                                <div class="row g-2">
+                                    @if (ViewBag.OpportunityStatus != null)
+                                    {
+                                        foreach (var status in ViewBag.OpportunityStatus)
+                                        {
+                                            var colClass = status.StatusName.ToUpper() == "LOST" ? "col-12 mt-2" : "col-md-3 col-6";
+                                            var statusId = $"status{status.StatusName}";
+                                            <div class="@colClass">
+                                                <input type="radio"
+                                                       class="btn-check"
+                                                       name="opportunityStatus"
+                                                       id="@statusId"
+                                                       value="@status.StatusId"
+                                                       autocomplete="off"
+                                                       @(status.DisplayOrder == 3 ? "checked" : "")>
+                                                <label class="btn btn-status w-100 py-3" for="@statusId" style="border-color:@status.ColorCode">
+                                                    <div class="status-icon mb-1">
+                                                        <i class="fas fa-circle" style="color:@status.ColorCode"></i>
+                                                    </div>
+                                                    <span class="status-label fw-bold d-block">@status.StatusName.ToUpper()</span>
+                                                    <small class="d-block text-muted mt-1">@status.StatusDescription</small>
+                                                </label>
+                                            </div>
+                                        }
+                                    }
+                                </div>
+                            </div>
+
+                            <!-- Preview Section -->
+                            <div>
+                                <h5 class="section-title mb-4">
+                                    <i class="fas fa-eye text-primary me-2"></i>Quick Preview
+                                </h5>
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <div class="preview-card">
+                                            <small class="text-muted d-block mb-1">Company</small>
+                                            <div class="preview-value" id="previewCompany">-</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="preview-card">
+                                            <small class="text-muted d-block mb-1">Project</small>
+                                            <div class="preview-value" id="previewProject">-</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="preview-card">
+                                            <small class="text-muted d-block mb-1">Contact</small>
+                                            <div class="preview-value" id="previewContact">-</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="preview-card">
+                                            <small class="text-muted d-block mb-1">Status</small>
+                                            <div class="preview-value">
+                                                <span id="previewStatus" class="badge bg-primary">-</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Footer -->
+                <div class="row mt-5 pt-4 border-top">
+                    <div class="col-12">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div></div>
+                            <div class="d-flex gap-2">
+                                <a href="/Lead" class="btn btn-outline-secondary">
+                                    <i class="fas fa-arrow-left me-2"></i>Back to Leads
+                                </a>
+                                <button type="button" class="btn btn-primary px-4" onclick="submitLeadForm()">
+                                    <i class="fas fa-save me-2"></i>Save Lead
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Beautiful Alert Modal -->
+<div class="modal fade" id="alertModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header border-0 pb-0">
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-center pb-4">
+                <div id="alertIconContainer" class="mb-3">
+                    <i id="alertIcon" class="fas fa-exclamation-circle fa-4x text-warning"></i>
+                </div>
+                <h4 id="alertTitle" class="fw-bold mb-2">Alert</h4>
+                <p id="alertMessage" class="text-muted mb-4"></p>
+                <button type="button" class="btn btn-primary px-5 py-2 rounded-pill fw-bold" data-bs-dismiss="modal">OK</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        let subProductsData = [];
+        let selectedFile = null;
+
+        function formatIndianNumber(num) {
+            if (!num) return '0';
+            let numStr = num.toString();
+            let afterDecimal = '';
+            if (numStr.includes('.')) {
+                const parts = numStr.split('.');
+                numStr = parts[0];
+                afterDecimal = '.' + parts[1];
+            }
+            let lastThree = numStr.substring(numStr.length - 3);
+            let otherNumbers = numStr.substring(0, numStr.length - 3);
+            if (otherNumbers !== '') lastThree = ',' + lastThree;
+            return otherNumbers.replace(/\B(?=(\d{2})+(?!\d))/g, ",") + lastThree + afterDecimal;
+        }
+
+        function calculateOpportunity() {
+            const unitPrice = parseFloat($('input[name="unitPrice"]').val()) || 0;
+            const quantity = parseFloat($('input[name="quantity"]').val()) || 0;
+            const duration = parseFloat($('input[name="duration"]').val()) || 1;
+            const projectTypeId = parseInt($('#projectType').val()) || 0;
+            
+            let total = 0;
+            if (projectTypeId === 1) { // T&M
+                total = unitPrice * quantity * duration;
+            } else if (projectTypeId === 2) { // Fixed Price
+                total = unitPrice * duration;
+            } else {
+                total = unitPrice * quantity;
+            }
+            
+            $('#opportunityAmount').text('₹' + formatIndianNumber(total));
+            return total;
+        }
+
+        function toggleDurationField() {
+            const projectTypeId = parseInt($('#projectType').val()) || 0;
+            if (projectTypeId === 1) { // T&M
+                $('#durationContainer').show();
+                $('input[name="duration"]').prop('required', true);
+                $('input[name="quantity"]').closest('.col-md-6').show();
+                $('input[name="quantity"]').prop('required', true);
+            } else if (projectTypeId === 2) { // Fixed Price
+                $('#durationContainer').show();
+                $('input[name="duration"]').prop('required', true);
+                $('input[name="quantity"]').closest('.col-md-6').hide();
+                $('input[name="quantity"]').prop('required', false).val(1);
+            } else {
+                $('#durationContainer').hide();
+                $('input[name="duration"]').val(1).prop('required', false);
+                $('input[name="quantity"]').closest('.col-md-6').show();
+                $('input[name="quantity"]').prop('required', true);
+            }
+            calculateOpportunity();
+        }
+
+        function updatePreview() {
+            document.getElementById('previewCompany').textContent = $('input[name="companyName"]').val() || '-';
+            document.getElementById('previewProject').textContent = $('input[name="projectName"]').val() || '-';
+            document.getElementById('previewContact').textContent = $('input[name="contactName"]').val() || '-';
+
+            const selectedStatus = $('input[name="opportunityStatus"]:checked');
+            if (selectedStatus.length) {
+                const statusName = selectedStatus.siblings('label').find('.status-label').text().trim() || 'Unknown';
+                const statusColors = {'COLD': 'bg-secondary', 'WARM': 'bg-warning', 'HOT': 'bg-danger', 'WON': 'bg-success', 'LOST': 'bg-dark'};
+                $('#previewStatus').text(statusName).attr('class', 'badge ' + (statusColors[statusName] || 'bg-primary'));
+            }
+        }
+
+        function updateSubProducts() {
+            const productId = parseInt($('#ProductInvolved').val());
+            const dropdown = $('#subProduct');
+            dropdown.html('<option value="">Select Sub Product</option>');
+            if (!productId) {
+                dropdown.prop('disabled', true).html('<option value="">Please select main product first</option>');
+                return;
+            }
+            const filtered = subProductsData.filter(sp => sp.ProductId === productId);
+            if (!filtered.length) {
+                dropdown.html('<option value="">No sub-products available</option>').prop('disabled', true);
+            } else {
+                filtered.forEach(item => dropdown.append(`<option value="${item.SubProductId}">${item.SubProductName}</option>`));
+                dropdown.prop('disabled', false);
+            }
+        }
+
+        function showAlert(title, message, type = 'warning') {
+            const iconMap = {
+                'success': 'fa-check-circle text-success',
+                'error': 'fa-times-circle text-danger',
+                'warning': 'fa-exclamation-circle text-warning',
+                'info': 'fa-info-circle text-info'
+            };
+            $('#alertIcon').attr('class', 'fas fa-4x ' + (iconMap[type] || iconMap.warning));
+            $('#alertTitle').text(title);
+            $('#alertMessage').text(message);
+            const alertModal = new bootstrap.Modal(document.getElementById('alertModal'));
+            alertModal.show();
+        }
+
+        function validateForm() {
+            let isValid = true;
+            let missingFields = [];
+
+            $('#addLeadForm [required]').each(function() {
+                if (!$(this).val()) {
+                    $(this).addClass('is-invalid');
+                    isValid = false;
+                    const label = $(this).closest('.form-group').find('.form-label').text().replace('*', '').trim();
+                    if (label) missingFields.push(label);
+                } else {
+                    $(this).removeClass('is-invalid');
+                }
+            });
+
+            // Check BANT Required radio buttons
+            if (!$('input[name="BANTRequired"]:checked').val()) {
+                showAlert('Validation Error', 'Please Check BANT-ANALYSIS Field', 'warning');
+                return false;
+            }
+
+            if ($('#ProductInvolved').val() && !$('#subProduct').val()) {
+                $('#subProduct').addClass('is-invalid');
+                showAlert('Validation Error', 'Please select a sub-product', 'warning');
+                return false;
+            }
+
+            if (!isValid) {
+                showAlert('Validation Error', 'Please fill all required fields: ' + missingFields.join(', '), 'warning');
+            }
+
+            return isValid;
+        }
+
+        // File upload handling with preview and remove option
+        function handleFileSelection(file) {
+            if (!file) {
+                $('#filePreviewContainer').hide();
+                $('#SOWBRDDocUrl').val('');
+                selectedFile = null;
+                return;
+            }
+
+            // Validate file size (max 5MB)
+            const maxSize = 5 * 1024 * 1024;
+            if (file.size > maxSize) {
+                showAlert('File Size Error', 'File size exceeds 5MB limit. Please choose a smaller file.', 'error');
+                $('#SOWBRDDocUrl').val('');
+                selectedFile = null;
+                $('#filePreviewContainer').hide();
+                return;
+            }
+
+            // Validate file type
+            const allowedTypes = ['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'text/plain'];
+            if (!allowedTypes.includes(file.type)) {
+                showAlert('File Type Error', 'Invalid file type. Please upload PDF, DOC, DOCX, or TXT files only.', 'error');
+                $('#SOWBRDDocUrl').val('');
+                selectedFile = null;
+                $('#filePreviewContainer').hide();
+                return;
+            }
+
+            selectedFile = file;
+            $('#fileNameDisplay').text(file.name);
+            $('#filePreviewContainer').show();
+        }
+
+        function removeSelectedFile() {
+            selectedFile = null;
+            $('#SOWBRDDocUrl').val('');
+            $('#filePreviewContainer').hide();
+            $('#fileNameDisplay').text('');
+        }
+
+        function submitLeadForm() {
+            if (!validateForm()) return;
+
+            const unitPrice = parseFloat($('input[name="unitPrice"]').val()) || 0;
+            const quantity = parseFloat($('input[name="quantity"]').val()) || 0;
+            const duration = parseFloat($('input[name="duration"]').val()) || 0;
+            const totalOpportunitySizeInr = calculateOpportunity();
+            const expectedClosureDate = $('input[name="ExpectedCloserDate"]').val();
+
+            // Create FormData object for file upload
+            const formData = new FormData();
+            formData.append('companyName', $('input[name="companyName"]').val());
+            formData.append('contactPersonName', $('input[name="contactName"]').val());
+            formData.append('leadSourceEmail', $('input[name="contactEmail"]').val() || '');
+            formData.append('leadSourceMobileNo', $('input[name="contactPhone"]').val());
+            formData.append('projectName', $('input[name="projectName"]').val());
+            formData.append('unitPrice', unitPrice);
+            formData.append('quantity', quantity);
+            formData.append('duration', duration);
+            formData.append('totalOpportunitySizeInr', totalOpportunitySizeInr);
+            formData.append('projectTypeId', parseInt($('#projectType').val()));
+            formData.append('typeId', parseInt($('select[name="ServiceTypeId"]').val()));
+            formData.append('productTypeId', parseInt($('#ProductInvolved').val()));
+            formData.append('subProductId', parseInt($('#subProduct').val()));
+            formData.append('opportunityStatusId', parseInt($('input[name="opportunityStatus"]:checked').val()));
+            formData.append('leadSourceId', parseInt($('select[name="leadSource"]').val()));
+            formData.append('industryId', parseInt($('select[name="industry"]').val()));
+            formData.append('techPersonAwcId', parseInt($('select[name="technicalPerson"]').val()));
+            
+            if (expectedClosureDate) {
+                formData.append('expectedClosureDate', expectedClosureDate);
+            }
+            
+            formData.append('BANTRequired', $('input[name="BANTRequired"]:checked').val());
+            formData.append('remarks', $('textarea[name="remarks"]').val() || '');
+            formData.append('createdById', 2);
+            
+            // Ensure sowbrdDocUrl is handled if needed by API
+            formData.append('sowbrdDocUrl', ''); 
+
+            // Append file if selected
+            if (selectedFile) {
+                formData.append('sowbrdFile', selectedFile);
+            }
+
+            const $btns = $('.btn-primary').filter(function() {
+                return $(this).text().trim().includes('Save Lead');
+            });
+
+            const originalHtml = '<i class="fas fa-save me-2"></i>Save Lead';
+            $btns.html('<i class="fas fa-spinner fa-spin me-2"></i>Saving...').prop('disabled', true);
+
+            $.ajax({
+                url: '/Lead/AddNewLeadToDb',
+                type: 'POST',
+                data: formData,
+                processData: false,
+                contentType: false,
+                headers: { 'RequestVerificationToken': $('input[name="__RequestVerificationToken"]').val() },
+                success: function(response) {
+                    if (response.success) {
+                        showAlert('Success', 'Lead added successfully!', 'success');
+                        setTimeout(() => { window.location.href = '/Lead'; }, 1500);
+                    } else {
+                        showAlert('Error', response.message, 'error');
+                    }
+                },
+                error: function(xhr, status, error) {
+                    let errorMsg = 'Error saving lead. Please try again.';
+                    if (xhr.responseText) {
+                        try {
+                            const errObj = JSON.parse(xhr.responseText);
+                            if (errObj.errors) {
+                                errorMsg = Object.values(errObj.errors).flat().join('<br>');
+                            } else if (errObj.message) {
+                                errorMsg = errObj.message;
+                            }
+                        } catch(e) {}
+                    }
+                    showAlert('Error', errorMsg, 'error');
+                },
+                complete: function() {
+                    $btns.html(originalHtml).prop('disabled', false);
+                }
+            });
+        }
+
+        $(document).ready(function() {
+            // Set min date for Expected Closer Date to today
+            const today = new Date().toISOString().split('T')[0];
+            $('input[name="ExpectedCloserDate"]').attr('min', today);
+
+            subProductsData = @Html.Raw(JsonConvert.SerializeObject(ViewBag.SubProducts)) || [];
+            $('#projectType').on('change', toggleDurationField);
+            $('input[name="duration"], input[name="unitPrice"], input[name="quantity"]').on('input', calculateOpportunity);
+            $('input[name="companyName"], input[name="projectName"], input[name="contactName"], input[name="opportunityStatus"]').on('input change', updatePreview);
+            $('#ProductInvolved').on('change', updateSubProducts);
+            $('.form-control, .form-select').on('input change', function() { $(this).removeClass('is-invalid'); });
+            toggleDurationField();
+            updatePreview();
+            setTimeout(updateSubProducts, 100);
+
+            // File upload UI handlers
+            $('#uploadButton').on('click', function() {
+                $('#SOWBRDDocUrl').click();
+            });
+
+            $('#SOWBRDDocUrl').on('change', function(e) {
+                if (e.target.files && e.target.files[0]) {
+                    handleFileSelection(e.target.files[0]);
+                }
+            });
+
+            $('#removeFileBtn').on('click', function(e) {
+                e.preventDefault();
+                removeSelectedFile();
+            });
+        });
+    </script>
+}

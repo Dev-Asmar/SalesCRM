@@ -1,0 +1,95 @@
+1️ Azure App Service (for .NET MVC)
+Recommended Plan (for 50 users)
+
+App Service Plan – Basic (B1)
+Best balance of cost + performance
+
+Spec	Value
+vCPU	1 Core
+RAM	1.75 GB
+OS	Windows
+Scaling	Manual (1 instance is enough)
+💰 Cost
+
+~ ₹1,300 – ₹1,500 / month
+
+ Why not Free/Shared?
+
+Free/Shared not recommended for production
+
+No custom domain / SSL limitations
+
+Performance is risky for business app
+
+
+-------------------------------------------------------
+
+
+Azure SQL Database
+Recommended Option
+
+Azure SQL Database – Basic (DTU model)
+
+Spec	Value
+Tier	Basic
+DTUs	5
+Storage	2 GB (expandable)
+Use case	Internal business apps
+ 
+ Cost
+
+~ ₹400 – ₹500 / month
+
+For 50 internal users doing CRUD operations, reports, dashboards → Basic is enough
+
+3️ Storage (Logs, backups, small files)
+
+Used automatically by App Service + SQL backups
+
+ Cost
+
+₹100 – ₹200 / month
+
+4️ Bandwidth (Internet data transfer)
+
+Internal users
+
+Normal dashboards, forms, reports
+
+ Cost
+
+₹0 – ₹100 / month (usually negligible at this scale)
+
+✅ TOTAL MONTHLY COST (INR)
+Service	Monthly Cost
+Azure App Service (B1)	₹1,400
+Azure SQL Database (Basic)	₹450
+Storage + misc	₹150
+TOTAL	≈ ₹2,000 / month
+ Final Approx Amount (Pay As You Go) 
+
+ ₹1,800 – ₹2,200 per month
+ ₹22,000 – ₹26,000 per year
+
+
+----------------------------------------------------------------
+                    Azure Custom       Zoho CRM                  
+ --------------  ----------------  --------------------------
+ Monthly cost    ~₹2k              ₹1,500–3,000 **per user** 
+ 50 users        ~₹2k total        ₹75,000+                  
+ Custom logic     Full control      Limited                
+ Data ownership   Yours             Vendor lock            
+ Scalability      On demand         Plan-based             
+ Integration      Unlimited        Paid add-ons          
+
+
+
+1.When PO is expiring.
+
+2.invoice genrate timely  
+
+3. Why we miss an opportunity 
+
+4. Know sales performance OWN and collective(Admin)
+
+

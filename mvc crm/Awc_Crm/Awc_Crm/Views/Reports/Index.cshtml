@@ -1,0 +1,1066 @@
+﻿@{
+    ViewData["Title"] = "Reports & Analytics";
+    Layout = "_Layout";
+}
+
+<!-- Main Content -->
+<div class="container-fluid px-4">
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center py-4 border-bottom">
+        <div>
+            <h1 class="h2 mb-1 fw-bold text-dark">
+                <i class="fas fa-chart-line text-primary me-2"></i>Reports & Analytics
+            </h1>
+            <p class="text-muted mb-0">Gain insights into your sales performance and business metrics</p>
+        </div>
+        <div class="d-flex gap-2">
+            <!-- Date Range Picker -->
+            <div class="dropdown">
+                <button class="btn btn-outline-secondary dropdown-toggle" type="button"
+                        data-bs-toggle="dropdown">
+                    <i class="fas fa-calendar-alt me-2"></i>Last 30 Days
+                </button>
+                <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="#" onclick="setDateRange('today')">Today</a></li>
+                    <li><a class="dropdown-item" href="#" onclick="setDateRange('yesterday')">Yesterday</a></li>
+                    <li><a class="dropdown-item" href="#" onclick="setDateRange('last7')">Last 7 Days</a></li>
+                    <li><a class="dropdown-item" href="#" onclick="setDateRange('last30')">Last 30 Days</a></li>
+                    <li><a class="dropdown-item" href="#" onclick="setDateRange('thisMonth')">This Month</a></li>
+                    <li><a class="dropdown-item" href="#" onclick="setDateRange('lastMonth')">Last Month</a></li>
+                    <li><a class="dropdown-item" href="#" onclick="setDateRange('thisQuarter')">This Quarter</a></li>
+                    <li><a class="dropdown-item" href="#" onclick="setDateRange('thisYear')">This Year</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li>
+                        <a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#customDateModal">
+                            <i class="fas fa-calendar-day me-2"></i>Custom Range
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Export Button -->
+            <button class="btn btn-primary" onclick="exportReports()">
+                <i class="fas fa-download me-2"></i>Export Report
+            </button>
+        </div>
+    </div>
+
+    <!-- Quick Stats Cards -->
+    <div class="row mt-4">
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-primary shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs fw-bold text-primary text-uppercase mb-1">
+                                Total Revenue
+                            </div>
+                            <div class="h5 mb-0 fw-bold text-gray-800">₹ 42.8L</div>
+                            <div class="mt-2 mb-0 text-muted text-xs">
+                                <span class="text-success me-2">
+                                    <i class="fas fa-arrow-up"></i> 12.5%
+                                </span>
+                                <span>Since last month</span>
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-rupee-sign fa-2x text-primary opacity-75"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-success shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs fw-bold text-success text-uppercase mb-1">
+                                Total Leads
+                            </div>
+                            <div class="h5 mb-0 fw-bold text-gray-800">1,284</div>
+                            <div class="mt-2 mb-0 text-muted text-xs">
+                                <span class="text-success me-2">
+                                    <i class="fas fa-arrow-up"></i> 8.2%
+                                </span>
+                                <span>Since last month</span>
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-users fa-2x text-success opacity-75"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-info shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs fw-bold text-info text-uppercase mb-1">
+                                Conversion Rate
+                            </div>
+                            <div class="h5 mb-0 fw-bold text-gray-800">24.8%</div>
+                            <div class="mt-2 mb-0 text-muted text-xs">
+                                <span class="text-danger me-2">
+                                    <i class="fas fa-arrow-down"></i> 1.2%
+                                </span>
+                                <span>Since last month</span>
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-percentage fa-2x text-info opacity-75"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-warning shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs fw-bold text-warning text-uppercase mb-1">
+                                Avg. Deal Size
+                            </div>
+                            <div class="h5 mb-0 fw-bold text-gray-800">₹ 3.2L</div>
+                            <div class="mt-2 mb-0 text-muted text-xs">
+                                <span class="text-success me-2">
+                                    <i class="fas fa-arrow-up"></i> 15.7%
+                                </span>
+                                <span>Since last month</span>
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-chart-bar fa-2x text-warning opacity-75"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts Section -->
+    <div class="row">
+        <!-- Revenue Chart -->
+        <div class="col-xl-8 col-lg-7 mb-4">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                    <h6 class="m-0 fw-bold text-primary">
+                        <i class="fas fa-chart-line me-2"></i>Revenue Overview
+                    </h6>
+                    <div class="dropdown no-arrow">
+                        <a class="dropdown-toggle" href="#" role="button" id="dropdownMenuLink"
+                           data-bs-toggle="dropdown">
+                            <i class="fas fa-ellipsis-v fa-sm fa-fw text-gray-400"></i>
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-right shadow animated--fade-in">
+                            <div class="dropdown-header">Chart Options:</div>
+                            <a class="dropdown-item" href="#" onclick="changeChartType('line')">Line Chart</a>
+                            <a class="dropdown-item" href="#" onclick="changeChartType('bar')">Bar Chart</a>
+                            <a class="dropdown-item" href="#" onclick="changeChartType('area')">Area Chart</a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item" href="#" onclick="exportChart()">
+                                <i class="fas fa-download me-2"></i>Export Chart
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="chart-area">
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lead Sources Chart -->
+        <div class="col-xl-4 col-lg-5 mb-4">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 fw-bold text-primary">
+                        <i class="fas fa-funnel-dollar me-2"></i>Lead Sources
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="chart-pie pt-4">
+                        <canvas id="leadSourceChart"></canvas>
+                    </div>
+                    <div class="mt-4 text-center small">
+                        <span class="mr-2">
+                            <i class="fas fa-circle text-primary"></i> Website
+                        </span>
+                        <span class="mr-2">
+                            <i class="fas fa-circle text-success"></i> Referral
+                        </span>
+                        <span class="mr-2">
+                            <i class="fas fa-circle text-info"></i> Social Media
+                        </span>
+                        <span class="mr-2">
+                            <i class="fas fa-circle text-warning"></i> Email
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detailed Reports Section -->
+    <div class="row">
+        <!-- Sales Funnel -->
+        <div class="col-lg-6 mb-4">
+            <div class="card shadow">
+                <div class="card-header py-3">
+                    <h6 class="m-0 fw-bold text-primary">
+                        <i class="fas fa-filter me-2"></i>Sales Funnel Analysis
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="funnel-chart mb-4">
+                        <div class="funnel-container">
+                            <div class="funnel-stage" style="width: 100%;">
+                                <div class="stage-label bg-primary text-white">
+                                    <span>Leads (100)</span>
+                                    <span class="stage-percentage">100%</span>
+                                </div>
+                            </div>
+                            <div class="funnel-stage" style="width: 80%;">
+                                <div class="stage-label bg-info text-white">
+                                    <span>Opportunities (80)</span>
+                                    <span class="stage-percentage">80%</span>
+                                </div>
+                            </div>
+                            <div class="funnel-stage" style="width: 65%;">
+                                <div class="stage-label bg-warning text-white">
+                                    <span>Negotiation (50)</span>
+                                    <span class="stage-percentage">62.5%</span>
+                                </div>
+                            </div>
+                            <div class="funnel-stage" style="width: 50%;">
+                                <div class="stage-label bg-danger text-white">
+                                    <span>Quotation (30)</span>
+                                    <span class="stage-percentage">60%</span>
+                                </div>
+                            </div>
+                            <div class="funnel-stage" style="width: 35%;">
+                                <div class="stage-label bg-success text-white">
+                                    <span>Books (10)</span>
+                                    <span class="stage-percentage">33.3%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="funnel-stats">
+                        <div class="row text-center">
+                            <div class="col">
+                                <div class="text-xs font-weight-bold text-primary mb-1">Conversion Rate</div>
+                                <div class="h5 mb-0">10%</div>
+                            </div>
+                            <div class="col">
+                                <div class="text-xs font-weight-bold text-success mb-1">Avg. Time in Funnel</div>
+                                <div class="h5 mb-0">45 Days</div>
+                            </div>
+                            <div class="col">
+                                <div class="text-xs font-weight-bold text-info mb-1">Drop-off Rate</div>
+                                <div class="h5 mb-0">35%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Top Performers -->
+        <div class="col-lg-6 mb-4">
+            <div class="card shadow">
+                <div class="card-header py-3 d-flex justify-content-between align-items-center">
+                    <h6 class="m-0 fw-bold text-primary">
+                        <i class="fas fa-trophy me-2"></i>Top Performers
+                    </h6>
+                    <select class="form-select form-select-sm w-auto" id="performerFilter">
+                        <option value="thisMonth">This Month</option>
+                        <option value="lastMonth">Last Month</option>
+                        <option value="thisQuarter">This Quarter</option>
+                        <option value="thisYear">This Year</option>
+                    </select>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover" id="topPerformersTable">
+                            <thead>
+                                <tr>
+                                    <th>Sales Rep</th>
+                                    <th>Leads</th>
+                                    <th>Closed</th>
+                                    <th>Revenue</th>
+                                    <th>Conversion</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="avatar-sm me-3">
+                                                <div class="avatar-title bg-primary rounded-circle">
+                                                    <i class="fas fa-user"></i>
+                                                </div>
+                                            </div>
+                                            <div>
+                                                <div class="fw-bold">John Doe</div>
+                                                <small class="text-muted">Senior Sales</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>45</td>
+                                    <td>18</td>
+                                    <td class="text-success fw-bold">₹ 12.5L</td>
+                                    <td><span class="badge bg-success">40%</span></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="avatar-sm me-3">
+                                                <div class="avatar-title bg-info rounded-circle">
+                                                    <i class="fas fa-user"></i>
+                                                </div>
+                                            </div>
+                                            <div>
+                                                <div class="fw-bold">Jane Smith</div>
+                                                <small class="text-muted">Account Executive</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>38</td>
+                                    <td>15</td>
+                                    <td class="text-success fw-bold">₹ 9.8L</td>
+                                    <td><span class="badge bg-success">39.5%</span></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="avatar-sm me-3">
+                                                <div class="avatar-title bg-warning rounded-circle">
+                                                    <i class="fas fa-user"></i>
+                                                </div>
+                                            </div>
+                                            <div>
+                                                <div class="fw-bold">Mike Johnson</div>
+                                                <small class="text-muted">Sales Manager</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>52</td>
+                                    <td>20</td>
+                                    <td class="text-success fw-bold">₹ 11.2L</td>
+                                    <td><span class="badge bg-success">38.5%</span></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="avatar-sm me-3">
+                                                <div class="avatar-title bg-success rounded-circle">
+                                                    <i class="fas fa-user"></i>
+                                                </div>
+                                            </div>
+                                            <div>
+                                                <div class="fw-bold">Sarah Williams</div>
+                                                <small class="text-muted">Business Development</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>32</td>
+                                    <td>12</td>
+                                    <td class="text-success fw-bold">₹ 7.5L</td>
+                                    <td><span class="badge bg-success">37.5%</span></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="avatar-sm me-3">
+                                                <div class="avatar-title bg-danger rounded-circle">
+                                                    <i class="fas fa-user"></i>
+                                                </div>
+                                            </div>
+                                            <div>
+                                                <div class="fw-bold">David Brown</div>
+                                                <small class="text-muted">Sales Executive</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>28</td>
+                                    <td>10</td>
+                                    <td class="text-success fw-bold">₹ 6.8L</td>
+                                    <td><span class="badge bg-success">35.7%</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detailed Data Tables -->
+    <div class="row">
+        <!-- Lead Status Report -->
+        <div class="col-lg-6 mb-4">
+            <div class="card shadow">
+                <div class="card-header py-3">
+                    <h6 class="m-0 fw-bold text-primary">
+                        <i class="fas fa-tasks me-2"></i>Lead Status Report
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-bordered" id="leadStatusTable">
+                            <thead class="thead-light">
+                                <tr>
+                                    <th>Status</th>
+                                    <th>Count</th>
+                                    <th>Percentage</th>
+                                    <th>Trend</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="badge bg-primary">New</span></td>
+                                    <td>245</td>
+                                    <td>19.1%</td>
+                                    <td><span class="text-success"><i class="fas fa-arrow-up"></i> 5.2%</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge bg-info">Contacted</span></td>
+                                    <td>180</td>
+                                    <td>14.0%</td>
+                                    <td><span class="text-success"><i class="fas fa-arrow-up"></i> 3.1%</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge bg-warning">Qualified</span></td>
+                                    <td>320</td>
+                                    <td>24.9%</td>
+                                    <td><span class="text-danger"><i class="fas fa-arrow-down"></i> 2.3%</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge bg-success">Proposal Sent</span></td>
+                                    <td>95</td>
+                                    <td>7.4%</td>
+                                    <td><span class="text-success"><i class="fas fa-arrow-up"></i> 8.7%</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge bg-danger">Negotiation</span></td>
+                                    <td>85</td>
+                                    <td>6.6%</td>
+                                    <td><span class="text-success"><i class="fas fa-arrow-up"></i> 12.5%</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge bg-success">Closed Won</span></td>
+                                    <td>210</td>
+                                    <td>16.4%</td>
+                                    <td><span class="text-danger"><i class="fas fa-arrow-down"></i> 1.8%</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge bg-secondary">Closed Lost</span></td>
+                                    <td>149</td>
+                                    <td>11.6%</td>
+                                    <td><span class="text-success"><i class="fas fa-arrow-up"></i> 0.5%</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product Performance -->
+        <div class="col-lg-6 mb-4">
+            <div class="card shadow">
+                <div class="card-header py-3">
+                    <h6 class="m-0 fw-bold text-primary">
+                        <i class="fas fa-boxes me-2"></i>Product Performance
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-bordered" id="productPerformanceTable">
+                            <thead class="thead-light">
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Leads</th>
+                                    <th>Deals</th>
+                                    <th>Revenue</th>
+                                    <th>Growth</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Oracle Database</td>
+                                    <td>85</td>
+                                    <td>32</td>
+                                    <td class="text-success fw-bold">₹ 15.2L</td>
+                                    <td><span class="badge bg-success">+25%</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Microsoft Azure</td>
+                                    <td>72</td>
+                                    <td>28</td>
+                                    <td class="text-success fw-bold">₹ 12.8L</td>
+                                    <td><span class="badge bg-success">+18%</span></td>
+                                </tr>
+                                <tr>
+                                    <td>SAP S/4HANA</td>
+                                    <td>48</td>
+                                    <td>18</td>
+                                    <td class="text-success fw-bold">₹ 9.5L</td>
+                                    <td><span class="badge bg-success">+32%</span></td>
+                                </tr>
+                                <tr>
+                                    <td>AWS Cloud</td>
+                                    <td>65</td>
+                                    <td>24</td>
+                                    <td class="text-success fw-bold">₹ 8.2L</td>
+                                    <td><span class="badge bg-success">+15%</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Custom Solutions</td>
+                                    <td>32</td>
+                                    <td>12</td>
+                                    <td class="text-success fw-bold">₹ 6.5L</td>
+                                    <td><span class="badge bg-danger">-8%</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Consulting Services</td>
+                                    <td>45</td>
+                                    <td>16</td>
+                                    <td class="text-success fw-bold">₹ 5.8L</td>
+                                    <td><span class="badge bg-success">+12%</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Report Types Quick Access -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card shadow">
+                <div class="card-header py-3">
+                    <h6 class="m-0 fw-bold text-primary">
+                        <i class="fas fa-file-alt me-2"></i>Quick Access Reports
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-xl-2 col-md-4 col-sm-6">
+                            <a href="#" class="card report-card bg-primary text-white">
+                                <div class="card-body text-center py-4">
+                                    <i class="fas fa-chart-line fa-2x mb-3"></i>
+                                    <h6 class="mb-0">Sales Report</h6>
+                                    <small class="opacity-75">Monthly sales performance</small>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-xl-2 col-md-4 col-sm-6">
+                            <a href="#" class="card report-card bg-success text-white">
+                                <div class="card-body text-center py-4">
+                                    <i class="fas fa-users fa-2x mb-3"></i>
+                                    <h6 class="mb-0">Leads Report</h6>
+                                    <small class="opacity-75">Lead sources & conversion</small>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-xl-2 col-md-4 col-sm-6">
+                            <a href="#" class="card report-card bg-info text-white">
+                                <div class="card-body text-center py-4">
+                                    <i class="fas fa-funnel-dollar fa-2x mb-3"></i>
+                                    <h6 class="mb-0">Funnel Report</h6>
+                                    <small class="opacity-75">Sales funnel analysis</small>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-xl-2 col-md-4 col-sm-6">
+                            <a href="#" class="card report-card bg-warning text-white">
+                                <div class="card-body text-center py-4">
+                                    <i class="fas fa-trophy fa-2x mb-3"></i>
+                                    <h6 class="mb-0">Performance</h6>
+                                    <small class="opacity-75">Team performance metrics</small>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-xl-2 col-md-4 col-sm-6">
+                            <a href="#" class="card report-card bg-danger text-white">
+                                <div class="card-body text-center py-4">
+                                    <i class="fas fa-calendar-alt fa-2x mb-3"></i>
+                                    <h6 class="mb-0">Forecast</h6>
+                                    <small class="opacity-75">Revenue & sales forecast</small>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-xl-2 col-md-4 col-sm-6">
+                            <a href="#" class="card report-card bg-secondary text-white">
+                                <div class="card-body text-center py-4">
+                                    <i class="fas fa-cog fa-2x mb-3"></i>
+                                    <h6 class="mb-0">Custom</h6>
+                                    <small class="opacity-75">Build custom reports</small>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Custom Date Range Modal -->
+<div class="modal fade" id="customDateModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Custom Date Range</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="customDateForm">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Start Date</label>
+                            <input type="date" class="form-control" id="startDate" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">End Date</label>
+                            <input type="date" class="form-control" id="endDate" required>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" onclick="applyCustomDateRange()">Apply Range</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CSS Styles -->
+<style>
+    /* Custom Card Styles */
+    .border-left-primary {
+        border-left: 0.25rem solid #4e73df !important;
+    }
+
+    .border-left-success {
+        border-left: 0.25rem solid #1cc88a !important;
+    }
+
+    .border-left-info {
+        border-left: 0.25rem solid #36b9cc !important;
+    }
+
+    .border-left-warning {
+        border-left: 0.25rem solid #f6c23e !important;
+    }
+
+    /* Chart Containers */
+    .chart-area {
+        position: relative;
+        height: 300px;
+        width: 100%;
+    }
+
+    .chart-pie {
+        position: relative;
+        height: 250px;
+        width: 100%;
+    }
+
+    /* Funnel Chart */
+    .funnel-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+        margin: 20px 0;
+    }
+
+    .funnel-stage {
+        position: relative;
+        transition: all 0.3s ease;
+    }
+
+    .stage-label {
+        padding: 12px 20px;
+        border-radius: 6px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        min-width: 200px;
+        transition: all 0.3s ease;
+    }
+
+        .stage-label:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+    .stage-percentage {
+        font-size: 0.9rem;
+        opacity: 0.9;
+    }
+
+    /* Avatar Styles */
+    .avatar-sm {
+        width: 36px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Report Cards */
+    .report-card {
+        transition: all 0.3s ease;
+        text-decoration: none;
+        border: none;
+    }
+
+        .report-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+    /* Table Styles */
+    .table-hover tbody tr:hover {
+        background-color: rgba(0,0,0,0.02);
+        cursor: pointer;
+    }
+
+    /* Dropdown Menu */
+    .dropdown-menu {
+        box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+        border: none;
+    }
+
+    .card {
+        animation: fadeIn 0.5s ease-out;
+    }
+
+        .card:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .card:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .card:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        .card:nth-child(4) {
+            animation-delay: 0.4s;
+        }
+</style>
+
+<!-- JavaScript -->
+@section Scripts {
+    <!-- Chart.js Library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        // Initialize Revenue Chart
+        let revenueChart;
+        function initRevenueChart() {
+            const ctx = document.getElementById('revenueChart').getContext('2d');
+            revenueChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                    datasets: [{
+                        label: 'Revenue (in Lakhs)',
+                        data: [28, 32, 35, 38, 42, 45, 48, 52, 50, 55, 58, 62],
+                        borderColor: '#4e73df',
+                        backgroundColor: 'rgba(78, 115, 223, 0.05)',
+                        pointBackgroundColor: '#4e73df',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: '#4e73df',
+                        fill: true,
+                        tension: 0.3
+                    }]
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                drawBorder: false
+                            },
+                            ticks: {
+                                callback: function(value) {
+                                    return '₹' + value + 'L';
+                                }
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return 'Revenue: ₹' + context.parsed.y + 'L';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Initialize Lead Source Chart
+        let leadSourceChart;
+        function initLeadSourceChart() {
+            const ctx = document.getElementById('leadSourceChart').getContext('2d');
+            leadSourceChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Website', 'Referral', 'Social Media', 'Email', 'Events', 'Direct'],
+                    datasets: [{
+                        data: [35, 25, 15, 12, 8, 5],
+                        backgroundColor: [
+                            '#4e73df',
+                            '#1cc88a',
+                            '#36b9cc',
+                            '#f6c23e',
+                            '#e74a3b',
+                            '#858796'
+                        ],
+                        hoverBackgroundColor: [
+                            '#2e59d9',
+                            '#17a673',
+                            '#2c9faf',
+                            '#dda20a',
+                            '#be2617',
+                            '#6c757d'
+                        ],
+                        borderWidth: 2,
+                        borderColor: '#fff'
+                    }]
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    cutout: '70%',
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const label = context.label || '';
+                                    const value = context.parsed || 0;
+                                    const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                    const percentage = Math.round((value / total) * 100);
+                                    return `${label}: ${value} (${percentage}%)`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Date Range Functions
+        function setDateRange(range) {
+            const ranges = {
+                'today': 'Today',
+                'yesterday': 'Yesterday',
+                'last7': 'Last 7 Days',
+                'last30': 'Last 30 Days',
+                'thisMonth': 'This Month',
+                'lastMonth': 'Last Month',
+                'thisQuarter': 'This Quarter',
+                'thisYear': 'This Year'
+            };
+
+            const button = document.querySelector('.btn-outline-secondary.dropdown-toggle');
+            button.innerHTML = `<i class="fas fa-calendar-alt me-2"></i>${ranges[range]}`;
+
+            // Update charts based on date range
+            updateChartsForDateRange(range);
+
+            // Show notification
+            showNotification(`Date range updated to ${ranges[range]}`, 'success');
+        }
+
+        function applyCustomDateRange() {
+            const startDate = document.getElementById('startDate').value;
+            const endDate = document.getElementById('endDate').value;
+
+            if (!startDate || !endDate) {
+                showNotification('Please select both start and end dates', 'error');
+                return;
+            }
+
+            const button = document.querySelector('.btn-outline-secondary.dropdown-toggle');
+            const start = new Date(startDate).toLocaleDateString();
+            const end = new Date(endDate).toLocaleDateString();
+            button.innerHTML = `<i class="fas fa-calendar-alt me-2"></i>${start} - ${end}`;
+
+            $('#customDateModal').modal('hide');
+            updateChartsForCustomDateRange(startDate, endDate);
+            showNotification('Custom date range applied', 'success');
+        }
+
+        function updateChartsForDateRange(range) {
+            // Simulate API call to update data
+            console.log(`Updating charts for ${range}...`);
+
+            // In a real application, you would:
+            // 1. Fetch new data from API based on date range
+            // 2. Update chart data
+            // 3. Refresh charts
+        }
+
+        function updateChartsForCustomDateRange(start, end) {
+            console.log(`Updating charts from ${start} to ${end}...`);
+            // Similar to updateChartsForDateRange but with custom dates
+        }
+
+        // Export Functions
+        function exportReports() {
+            // Show export options modal or directly trigger download
+            const format = prompt('Select export format: PDF, Excel, or CSV', 'PDF');
+
+            if (format) {
+                showNotification(`Exporting reports in ${format.toUpperCase()} format...`, 'info');
+
+                // Simulate export process
+                setTimeout(() => {
+                    showNotification('Report exported successfully!', 'success');
+                    // In real application, trigger file download
+                }, 1500);
+            }
+        }
+
+        function exportChart() {
+            const chartType = prompt('Export chart as: PNG, JPEG, or SVG?', 'PNG');
+
+            if (chartType) {
+                const link = document.createElement('a');
+                link.download = `revenue-chart.${chartType.toLowerCase()}`;
+                link.href = document.getElementById('revenueChart').toDataURL();
+                link.click();
+                showNotification('Chart exported successfully!', 'success');
+            }
+        }
+
+        // Chart Type Switching
+        function changeChartType(type) {
+            if (revenueChart) {
+                revenueChart.destroy();
+                revenueChart.config.type = type;
+
+                // Update chart configuration based on type
+                if (type === 'bar') {
+                    revenueChart.config.data.datasets[0].backgroundColor = 'rgba(78, 115, 223, 0.8)';
+                    revenueChart.config.data.datasets[0].borderColor = 'rgba(78, 115, 223, 1)';
+                    revenueChart.config.data.datasets[0].fill = false;
+                } else if (type === 'line') {
+                    revenueChart.config.data.datasets[0].backgroundColor = 'rgba(78, 115, 223, 0.05)';
+                    revenueChart.config.data.datasets[0].borderColor = '#4e73df';
+                    revenueChart.config.data.datasets[0].fill = true;
+                } else if (type === 'area') {
+                    revenueChart.config.data.datasets[0].backgroundColor = 'rgba(78, 115, 223, 0.3)';
+                    revenueChart.config.data.datasets[0].borderColor = '#4e73df';
+                    revenueChart.config.data.datasets[0].fill = true;
+                }
+
+                revenueChart = new Chart(revenueChart.ctx, revenueChart.config);
+                showNotification(`Chart type changed to ${type}`, 'info');
+            }
+        }
+
+        // Notification Function
+        // function showNotification(message, type = 'info') {
+        //     // You can use Toastr or Bootstrap Toasts here
+        //     // For simplicity, using alert
+        //     alert(`${type.toUpperCase()}: ${message}`);
+        // }
+
+        // Table Sorting and Filtering
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize charts
+            initRevenueChart();
+            initLeadSourceChart();
+
+            // Set default date range
+            setDateRange('last30');
+
+            // Add click handlers to report cards
+            document.querySelectorAll('.report-card').forEach(card => {
+                card.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const reportName = this.querySelector('h6').textContent;
+                    showNotification(`Loading ${reportName}...`, 'info');
+                    // In real app, navigate to specific report page
+                });
+            });
+
+            // Add table row click handlers
+            document.querySelectorAll('tbody tr').forEach(row => {
+                row.addEventListener('click', function() {
+                    // Get data from row and show details modal
+                    const cells = this.querySelectorAll('td');
+                    const name = cells[0].querySelector('.fw-bold')?.textContent || cells[0].textContent;
+                    console.log(`Viewing details for: ${name}`);
+                    // In real app, show modal or navigate to details
+                });
+            });
+
+            // Performer filter change
+            document.getElementById('performerFilter').addEventListener('change', function() {
+                const period = this.value;
+                showNotification(`Loading top performers for ${period}...`, 'info');
+                // In real app, fetch and update table data
+            });
+
+            // Set today's date as default for custom date picker
+            const today = new Date().toISOString().split('T')[0];
+            const lastMonth = new Date();
+            lastMonth.setMonth(lastMonth.getMonth() - 1);
+            const lastMonthStr = lastMonth.toISOString().split('T')[0];
+
+            document.getElementById('startDate').value = lastMonthStr;
+            document.getElementById('endDate').value = today;
+
+            // Add keyboard shortcuts
+            document.addEventListener('keydown', function(e) {
+                // Ctrl + E to export
+                if (e.ctrlKey && e.key === 'e') {
+                    e.preventDefault();
+                    exportReports();
+                }
+                // Ctrl + R to refresh
+                if (e.ctrlKey && e.key === 'r') {
+                    e.preventDefault();
+                    location.reload();
+                }
+            });
+        });
+    </script>
+}
